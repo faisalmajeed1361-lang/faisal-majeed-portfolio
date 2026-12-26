@@ -94,8 +94,8 @@ export default function Home() {
       <header className="nav-wrap">
         <nav className="nav container">
           <a className="brand" href="#home"><span className="brand-mark">FM</span><span>FAISAL<span className="accent">.</span></span></a>
+          {showScrollLogo && <a className="scroll-fm-mark" href="#home" aria-label="Back to top" title="Back to top">FM</a>}
           <div className={`nav-links ${menu ? 'show' : ''}`}>
-            {showScrollLogo && <a className="scroll-fm-mark" href="#home" aria-label="Back to top" title="Back to top" onClick={() => setMenu(false)}>FM</a>}
             {['About', 'Skills', 'Projects', 'Journey'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenu(false)}>{item}</a>)}
             <a href="#contact" onClick={() => setMenu(false)}>Contact</a>
             <span className="resume-nav-group"><a className="resume-nav-link" href="/resume.pdf" target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>Resume</a><a className="resume-download-icon" href="/resume.pdf" download="Faisal-Majeed-CV.pdf" aria-label="Download resume"><Download size={14}/></a></span>

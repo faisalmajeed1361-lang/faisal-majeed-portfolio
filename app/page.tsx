@@ -208,7 +208,7 @@ export default function Home() {
         <div className="contact-panel">
           <div>
             <div className="eyebrow"><span className="status-dot"/> OPEN TO COLLABORATION</div>
-            <h2>Have an idea?<br/><span className="gradient-text">Let&apos;s build it.</span></h2>
+            <h2 className="contact-message">You bring the ideas,<br/><span className="gradient-text">I&apos;ll bring them to life through code.</span></h2>
             <p>Interested in a project, collaboration or opportunity? Reach out and let&apos;s talk.</p>
             <div className="contact-links">
               <a href="tel:03273298470"><Smartphone/> 03273298470 <ArrowUpRight size={16}/></a>

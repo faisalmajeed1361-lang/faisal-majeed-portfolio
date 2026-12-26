@@ -163,8 +163,8 @@ export default function Home() {
           <div className="project-card project-card-back project-card-back-two" aria-hidden="true"></div>
           <div className="project-card project-card-back project-card-back-one" aria-hidden="true"></div>
           <AnimatePresence mode="wait" initial={false} custom={projectDirection}>
-            <motion.article key={activeProject?.name ?? 'empty'} custom={projectDirection} initial={{opacity:0,x:projectDirection*90,rotate:projectDirection*2}} animate={{opacity:1,x:0,rotate:0}} exit={{opacity:0,x:projectDirection*-90,rotate:projectDirection*-2}} transition={{duration:.35,ease:'easeInOut'}} className="project-card project-card-active">
-              <div className="project-top"><span className="project-icon">{activeProject?.icon}</span><span className="project-number">0{projects.indexOf(activeProject)+1} / 0{projects.length}</span></div>
+            <motion.article key={activeProject?.name ?? 'empty'} custom={projectDirection} initial={{opacity:0,x:projectDirection*90,rotate:projectDirection*2}} animate={{opacity:1,x:0,rotate:0}} exit={{opacity:0,x:projectDirection*-90,rotate:projectDirection*-2}} transition={{duration:.35,ease:'easeInOut'}} drag="x" dragConstraints={{left:0,right:0}} onDragEnd={(_,info)=>{if(info.offset.x < -80) changeProject(1); else if(info.offset.x > 80) changeProject(-1)}} className="project-card project-card-active">
+              <div className="project-top"><span className="project-icon">{activeProject?.icon}</span><span className="project-number">0{projects.findIndex((project)=>project.name===activeProject?.name)+1} / 0{projects.length}</span></div>
               <div className="project-type">{activeProject?.type}</div>
               <h3>{activeProject?.name}</h3>
               <p>{activeProject?.description}</p>

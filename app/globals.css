@@ -55,7 +55,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.site{mi
 
 
 /* Display the uploaded profile photo inside the existing hero profile card. */
-.avatar.profile-photo{display:block;object-fit:cover;object-position:center;width:75px;height:75px;margin:27px auto 12px;border:2px solid var(--accent);border-radius:22px;background:var(--surface2);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 18%,transparent)}
+.avatar.profile-photo{display:block;object-fit:cover;object-position:center;width:170px;height:170px;margin:30px auto 18px;border:3px solid var(--accent);border-radius:28px;background:var(--surface2);box-shadow:0 12px 34px color-mix(in srgb,var(--accent) 22%,transparent)}
 
 
 /* Education card placed beneath the About section content. */

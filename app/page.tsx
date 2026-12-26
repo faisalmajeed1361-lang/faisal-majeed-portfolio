@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Moon, Sun, Download,
-  Code2, BrainCircuit, Smartphone, Database, Sparkles, ExternalLink
+  Code2, BrainCircuit, Smartphone, Database, Sparkles, ExternalLink, ChevronLeft, ChevronRight
 } from 'lucide-react';
 
 // Portfolio data is kept in one place so project details and links are easy to update.
@@ -39,6 +39,9 @@ export default function Home() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
   const [filter, setFilter] = useState('All');
+  // Track the visible project and slide direction for the animated carousel.
+  const [projectIndex, setProjectIndex] = useState(0);
+  const [projectDirection, setProjectDirection] = useState(1);
   // Contact form fields and UI status.
   const [contactName, setContactName] = useState('');
   const [contactEmail, setContactEmail] = useState('');
@@ -88,6 +91,17 @@ export default function Home() {
 
   const categories = ['All', ...Array.from(new Set(projects.map((p) => p.type)))];
   const visibleProjects = filter === 'All' ? projects : projects.filter((p) => p.type === filter);
+  // Navigate through filtered projects and wrap at either end.
+  const activeProject = visibleProjects[projectIndex] ?? visibleProjects[0];
+  const changeProject = (direction: number) => {
+    if (!visibleProjects.length) return;
+    setProjectDirection(direction);
+    setProjectIndex((current) => (current + direction + visibleProjects.length) % visibleProjects.length);
+  };
+  const changeFilter = (category: string) => {
+    setFilter(category);
+    setProjectIndex(0);
+  };
 
   return (
     <main className={dark ? 'site dark' : 'site light'}>
@@ -143,7 +157,29 @@ export default function Home() {
 
       <section id="skills" className="section section-muted"><div className="container"><div className="section-kicker">02 / WHAT I DO</div><div className="section-heading"><h2>Tools for turning ideas<br/>into <span className="gradient-text">real products.</span></h2><p>A practical toolkit across software development and AI experimentation.</p></div><div className="skill-grid">{skills.map(({title,detail,icon:Icon})=><article className="skill-card" key={title}><div className="skill-icon"><Icon size={22}/></div><h3>{title}</h3><p>{detail}</p></article>)}</div></div></section>
 
-      <section id="projects" className="section container"><div className="section-kicker">03 / PROJECTS</div><div className="section-heading"><div><h2>Projects built with <span className="gradient-text">purpose.</span></h2><p className="selected-work-label">Selected Work</p></div></div><div className="filter-row">{categories.map((c)=><button key={c} onClick={()=>setFilter(c)} className={`filter ${filter===c?'active':''}`}>{c}</button>)}</div><div className="project-grid">{visibleProjects.map((p,i)=><motion.article layout initial={{opacity:0,y:15}} whileInView={{opacity:1,y:0}} viewport={{once:true}} transition={{delay:i*.04}} className="project-card" key={p.name}><div className="project-top"><span className="project-icon">{p.icon}</span><span className="project-number">0{projects.indexOf(p)+1}</span></div><div className="project-type">{p.type}</div><h3>{p.name}</h3><p>{p.description}</p><div className="stack">{p.stack}</div><span className="project-note">Project details can be expanded with verified demo and repository links.</span></motion.article>)}</div></section>
+      <section id="projects" className="section container"><div className="section-kicker">03 / PROJECTS</div><div className="section-heading"><div><h2>Projects built with <span className="gradient-text">purpose.</span></h2><p className="selected-work-label">Selected Work</p></div></div><div className="filter-row">{categories.map((c)=><button key={c} onClick={()=>changeFilter(c)} className={`filter ${filter===c?'active':''}`}>{c}</button>)}</div>
+      <div className="project-slider">
+        <div className="project-slider-stage">
+          <div className="project-card project-card-back project-card-back-two" aria-hidden="true"></div>
+          <div className="project-card project-card-back project-card-back-one" aria-hidden="true"></div>
+          <AnimatePresence mode="wait" initial={false} custom={projectDirection}>
+            <motion.article key={activeProject?.name ?? 'empty'} custom={projectDirection} initial={{opacity:0,x:projectDirection*90,rotate:projectDirection*2}} animate={{opacity:1,x:0,rotate:0}} exit={{opacity:0,x:projectDirection*-90,rotate:projectDirection*-2}} transition={{duration:.35,ease:'easeInOut'}} className="project-card project-card-active">
+              <div className="project-top"><span className="project-icon">{activeProject?.icon}</span><span className="project-number">0{projects.indexOf(activeProject)+1} / 0{projects.length}</span></div>
+              <div className="project-type">{activeProject?.type}</div>
+              <h3>{activeProject?.name}</h3>
+              <p>{activeProject?.description}</p>
+              <div className="stack">{activeProject?.stack}</div>
+              <span className="project-note">Project details can be expanded with verified demo and repository links.</span>
+            </motion.article>
+          </AnimatePresence>
+        </div>
+        <div className="project-slider-controls">
+          <button className="project-arrow" onClick={()=>changeProject(-1)} aria-label="Previous project"><ChevronLeft size={20}/></button>
+          <div className="project-dots">{visibleProjects.map((p,i)=><button key={p.name} className={`project-dot ${i===projectIndex?'active':''}`} onClick={()=>{setProjectDirection(i>projectIndex?1:-1);setProjectIndex(i)}} aria-label={`Show ${p.name}`}/>)}</div>
+          <button className="project-arrow" onClick={()=>changeProject(1)} aria-label="Next project"><ChevronRight size={20}/></button>
+        </div>
+        <p className="project-slide-count">{projectIndex+1} of {visibleProjects.length} projects</p>
+      </div></section>
 
       <section id="experience" className="section section-muted"><div className="container"><div className="section-kicker">04 / EXPERIENCE</div><div className="section-heading"><h2>Experience<span className="gradient-text">.</span></h2><p>Hands-on experience gained by designing and building practical projects across AI, web, backend and mobile development.</p></div><div className="skill-grid experience-grid"><article className="skill-card"><div className="skill-icon"><BrainCircuit size={22}/></div><span className="project-type">AI & DATA SCIENCE</span><h3>AI and Machine Learning</h3><p>Explored machine learning through the <strong className="experience-project-name">ECG Analyzer</strong> research prototype and <strong className="experience-project-name">AI Projects</strong>, with an emphasis on data, model experimentation and practical use cases.</p></article><article className="skill-card"><div className="skill-icon"><Code2 size={22}/></div><span className="project-type">WEB & BACKEND</span><h3>Full-Stack Development</h3><p>Built backend and application workflows for <strong className="experience-project-name">DoctorLive</strong> and <strong className="experience-project-name">RouteWise AI</strong>, working with Python, Django, APIs, databases and connected frontend experiences.</p></article><article className="skill-card"><div className="skill-icon"><Smartphone size={22}/></div><span className="project-type">MOBILE & PRODUCTS</span><h3>Application Development</h3><p>Developed practical Flutter applications including <strong className="experience-project-name">LifeXP</strong> and <strong className="experience-project-name">A.D Bhai POS</strong>, focusing on user interfaces, local data, reminders, billing and day-to-day workflows.</p></article></div></div></section>
 

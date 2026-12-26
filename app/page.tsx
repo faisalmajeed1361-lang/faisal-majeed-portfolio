@@ -29,6 +29,52 @@ export default function Home() {
   const [dark, setDark] = useState(true);
   const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState('All');
+  // Contact form fields and UI status.
+  const [contactName, setContactName] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactMessage, setContactMessage] = useState('');
+  const [slideValue, setSlideValue] = useState(0);
+  const [sending, setSending] = useState(false);
+  const [sendStatus, setSendStatus] = useState('');
+
+  // Send the visitor's message to the portfolio owner's email via FormSubmit.
+  async function sendContactMessage() {
+    if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) {
+      setSendStatus('Please complete all fields before sending.');
+      setSlideValue(0);
+      return;
+    }
+    setSending(true);
+    setSendStatus('');
+    try {
+      const response = await fetch('https://formsubmit.co/ajax/faisalmajeed1361@gmail.com', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: contactName.trim(),
+          email: contactEmail.trim(),
+          message: contactMessage.trim(),
+          _subject: 'New message from Faisal Majeed Portfolio',
+          _template: 'table',
+          _captcha: 'false'
+        })
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== 'true') {
+        throw new Error('The contact service did not accept the message.');
+      }
+      setSendStatus('Message sent successfully. Thank you for reaching out!');
+      setContactName('');
+      setContactEmail('');
+      setContactMessage('');
+      setSlideValue(0);
+    } catch {
+      setSendStatus('Message could not be sent. Please email faisalmajeed1361@gmail.com directly.');
+      setSlideValue(0);
+    } finally {
+      setSending(false);
+    }
+  }
 
   const categories = ['All', ...Array.from(new Set(projects.map((p) => p.type)))];
   const visibleProjects = filter === 'All' ? projects : projects.filter((p) => p.type === filter);
@@ -76,7 +122,36 @@ export default function Home() {
 
       <section id="journey" className="section section-muted"><div className="container"><div className="section-kicker">04 / JOURNEY</div><div className="section-heading"><h2>Always learning.<br/><span className="gradient-text">Always building.</span></h2><p>A continuous journey of experimenting, improving and creating.</p></div><div className="journey-card"><div className="journey-mark">✳</div><div><span className="project-type">DEVELOPMENT JOURNEY</span><h3>From ideas to working applications</h3><p>Building projects to strengthen skills in AI, backend systems, frontend engineering and mobile development. Add verified education, work experience and certifications here before publishing.</p></div></div></div></section>
 
-      <section id="contact" className="section container contact-section"><div className="section-kicker">05 / CONTACT</div><div className="contact-panel"><div><div className="eyebrow"><span className="status-dot"/> OPEN TO COLLABORATION</div><h2>Have an idea?<br/><span className="gradient-text">Let&apos;s build it.</span></h2><p>Interested in a project, collaboration or opportunity? Reach out and let&apos;s talk.</p></div><div className="contact-links"><a href="mailto:hello@example.com"><Mail/> hello@example.com <ArrowUpRight size={16}/></a><a href="https://github.com/faisalmajeed1361-lang" target="_blank" rel="noreferrer"><Github/> GitHub <ExternalLink size={15}/></a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin/> LinkedIn <ExternalLink size={15}/></a></div></div></section>
+      <section id="contact" className="section container contact-section">
+        <div className="section-kicker">05 / CONTACT</div>
+        <div className="contact-panel">
+          <div>
+            <div className="eyebrow"><span className="status-dot"/> OPEN TO COLLABORATION</div>
+            <h2>Have an idea?<br/><span className="gradient-text">Let&apos;s build it.</span></h2>
+            <p>Interested in a project, collaboration or opportunity? Reach out and let&apos;s talk.</p>
+            <div className="contact-links">
+              <a href="tel:03273298470"><Smartphone/> 03273298470 <ArrowUpRight size={16}/></a>
+              <a href="mailto:faisalmajeed1361@gmail.com"><Mail/> faisalmajeed1361@gmail.com <ArrowUpRight size={16}/></a>
+              <a href="https://github.com/faisalmajeed1361-lang" target="_blank" rel="noreferrer"><Github/> GitHub <ExternalLink size={15}/></a>
+              <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin/> LinkedIn <ExternalLink size={15}/></a>
+            </div>
+          </div>
+          <form className="contact-form" onSubmit={(event) => { event.preventDefault(); if (slideValue >= 100 && !sending) void sendContactMessage(); }}>
+            <label htmlFor="contact-name">Your Name</label>
+            <input id="contact-name" type="text" placeholder="Enter your name" value={contactName} onChange={(event) => setContactName(event.target.value)} required />
+            <label htmlFor="contact-email">Your Email</label>
+            <input id="contact-email" type="email" placeholder="Enter your email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} required />
+            <label htmlFor="contact-message">Your Message</label>
+            <textarea id="contact-message" rows={5} placeholder="Write your message..." value={contactMessage} onChange={(event) => setContactMessage(event.target.value)} required />
+            <div className="slide-send">
+              <div className="slide-label">{sending ? 'Sending message...' : 'Slide to send message'}</div>
+              <input aria-label="Slide to send message" type="range" min="0" max="100" value={slideValue} disabled={sending} onChange={(event) => { const nextValue = Number(event.target.value); setSlideValue(nextValue); if (nextValue === 100) void sendContactMessage(); }} />
+              <div className="slide-hint"><span>DRAG TO THE RIGHT</span><span>SEND <ArrowUpRight size={13}/></span></div>
+            </div>
+            {sendStatus && <p className={sendStatus.startsWith('Message sent') ? 'form-status success' : 'form-status'} role="status">{sendStatus}</p>}
+          </form>
+        </div>
+      </section>
       <footer className="footer container"><a className="brand" href="#home"><span className="brand-mark">FM</span><span>FAISAL<span className="accent">.</span></span></a><span>Designed & built with purpose · © {new Date().getFullYear()} Faisal Majeed</span><a href="#home">Back to top ↑</a></footer>
     </main>
   );

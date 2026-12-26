@@ -233,7 +233,7 @@ export default function Home() {
           </form>
         </div>
       </section>
-      <footer className="footer container"><a className="brand" href="#home"><span className="brand-mark">FM</span><span>FAISAL<span className="accent">.</span></span></a><span>Designed & built with purpose · © {new Date().getFullYear()} Faisal Majeed</span><a href="#home">Back to top ↑</a></footer>
+      <footer className="footer container"><a className="brand" href="#home"><span className="brand-mark">FM</span><span>FAISAL<span className="accent">.</span></span></a><span className="footer-credit"><strong>Designed &amp; built with purpose</strong><span className="footer-credit-separator">·</span><span>© {new Date().getFullYear()} Faisal Majeed</span></span><a href="#home">Back to top ↑</a></footer>
     </main>
   );
 }

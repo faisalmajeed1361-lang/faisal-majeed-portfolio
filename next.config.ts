@@ -1,7 +1,4 @@
-import type { NextConfig } from "next";
+import type { NextConfig } from 'next';
 
-const nextConfig: NextConfig = {
-  // Keep the initial portfolio deployment simple and compatible with Vercel.
-};
-
+const nextConfig: NextConfig = { reactStrictMode: true };
 export default nextConfig;

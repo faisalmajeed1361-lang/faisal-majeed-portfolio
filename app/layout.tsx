@@ -2,17 +2,10 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Faisal Majeed | AI Developer",
-  description:
-    "Faisal Majeed is an AI and software developer building intelligent products, backend systems, and practical applications.",
+  title: "Faisal Majeed | AI Developer & Software Engineer",
+  description: "Portfolio of Faisal Majeed — AI developer building practical AI, web and mobile applications.",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en">
-      <body>{children}</body>
-    </html>
-  );
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
 }

@@ -23,3 +23,21 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.site{mi
 .form-status{font-size:11px!important;color:#e7bd68!important;margin:4px 0 0!important}
 .form-status.success{color:var(--accent)!important}
 @media(max-width:680px){.contact-panel{padding:23px}.contact-form{width:100%}.contact-links a{overflow-wrap:anywhere}}
+
+
+/* Resume navigation links and download affordance. */
+.resume-nav-group{display:inline-flex;align-items:center;gap:5px}
+.resume-nav-link{color:var(--accent)!important;font-weight:800}
+.resume-download-icon{display:grid;place-items:center;width:25px;height:25px;border:1px solid var(--line);border-radius:50%;color:var(--accent);transition:transform .25s ease,background .25s ease}
+.resume-download-icon:hover{transform:translateY(-3px) scale(1.08);background:var(--surface2)}
+/* Give the slide control a larger, fluid thumb and a clear hover response. */
+.slide-send{padding:18px 17px;transition:border-color .25s ease,box-shadow .25s ease,background .25s ease}
+.slide-send:hover{border-color:var(--accent);box-shadow:0 12px 30px color-mix(in srgb,var(--accent) 15%,transparent)}
+.slide-send input[type="range"]{height:24px;margin:5px 0 9px;appearance:none;-webkit-appearance:none;background:transparent;touch-action:pan-y}
+.slide-send input[type="range"]::-webkit-slider-runnable-track{height:8px;border-radius:20px;background:linear-gradient(90deg,var(--accent2),var(--accent));opacity:.8}
+.slide-send input[type="range"]::-moz-range-track{height:8px;border-radius:20px;background:linear-gradient(90deg,var(--accent2),var(--accent));opacity:.8}
+.slide-send input[type="range"]::-webkit-slider-thumb{appearance:none;-webkit-appearance:none;width:25px;height:25px;margin-top:-8px;border:3px solid var(--bg);border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--accent),0 4px 14px #0005;transition:transform .2s ease}
+.slide-send input[type="range"]::-moz-range-thumb{width:19px;height:19px;border:3px solid var(--bg);border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--accent),0 4px 14px #0005;transition:transform .2s ease}
+.slide-send:hover input[type="range"]::-webkit-slider-thumb{transform:scale(1.16)}
+.slide-send:hover input[type="range"]::-moz-range-thumb{transform:scale(1.16)}
+@media(max-width:680px){.resume-nav-group{justify-content:flex-start}}

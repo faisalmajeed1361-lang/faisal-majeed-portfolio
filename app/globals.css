@@ -149,3 +149,13 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.site{mi
 @keyframes ambient-drift-three{from{transform:translate3d(-8vw,4vh,0) scale(.9)}to{transform:translate3d(10vw,-13vh,0) scale(1.13)}}
 @media(max-width:680px){.ambient-orb{filter:blur(75px);opacity:.13}.ambient-grid{background-size:42px 42px;opacity:.12}}
 @media(prefers-reduced-motion:reduce){.ambient-orb{animation:none;transform:none}}
+
+
+/* Stronger animated ambient background so the motion and color are clearly visible. */
+.site>.ambient-background{z-index:0;background:radial-gradient(ellipse at 14% 12%,color-mix(in srgb,var(--accent2) 15%,transparent),transparent 38%),radial-gradient(ellipse at 88% 58%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 42%)}
+.ambient-orb{filter:blur(78px);opacity:.34}
+.ambient-orb-one{opacity:.42}
+.ambient-orb-two{opacity:.3}
+.ambient-orb-three{opacity:.27}
+.ambient-grid{background-image:linear-gradient(color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 1px);background-size:52px 52px;opacity:.3;mask-image:linear-gradient(to bottom,black 5%,transparent 96%);-webkit-mask-image:linear-gradient(to bottom,black 5%,transparent 96%)}
+@media(max-width:680px){.ambient-orb{filter:blur(62px)}.ambient-orb-one{opacity:.32}.ambient-orb-two{opacity:.25}.ambient-orb-three{opacity:.22}.ambient-grid{background-size:38px 38px;opacity:.23}}

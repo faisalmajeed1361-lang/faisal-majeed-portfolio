@@ -142,21 +142,40 @@ export default function Home() {
       <section id="about" className="section container">
         <div className="section-kicker">01 / ABOUT</div><div className="section-heading"><h2>Curiosity into <span className="gradient-text">creation.</span></h2><p>I enjoy solving real problems with thoughtful engineering and clean, usable interfaces.</p></div>
         <div className="about-grid"><div className="about-main"><p className="large-copy">I&apos;m a developer who enjoys working across the stack — from backend logic and data to polished frontend experiences and mobile applications.</p><p>My projects explore practical use cases in healthcare, productivity, travel, restaurant operations and AI-assisted experiences. I value learning by building, iterating and shipping working products.</p></div><div className="stat-grid"><div className="stat"><strong>07</strong><span>Portfolio projects</span></div><div className="stat"><strong>04</strong><span>Core focus areas</span></div><div className="stat"><strong>∞</strong><span>Ideas to explore</span></div><div className="stat"><strong>01</strong><span>Build mindset</span></div></div></div>
-        {/* Education details are displayed directly beneath the About content. */}
-        <div className="education-block">
-          <div className="education-heading">
-            <span className="education-icon">✦</span>
-            <div>
-              <span className="project-type">EDUCATION</span>
-              <h3>Bachelor of Science in Data Science</h3>
-            </div>
-          </div>
-          <p className="education-institute">Khawaja Fareed University of Engineering and Information Technology (KFUEIT)</p>
-          <span className="education-years">2022 – 2026</span>
-        </div>
       </section>
 
       <section id="skills" className="section section-muted"><div className="container"><div className="section-kicker">02 / WHAT I DO</div><div className="section-heading"><h2>Tools for turning ideas<br/>into <span className="gradient-text">real products.</span></h2><p>A practical toolkit across software development and AI experimentation.</p></div><div className="skill-grid">{skills.map(({title,detail,icon:Icon})=><article className="skill-card" key={title}><div className="skill-icon"><Icon size={22}/></div><h3>{title}</h3><div className="skill-tags">{detail.split(" · ").map((skill)=><span className="skill-tag" key={skill}>{skill}</span>)}</div></article>)}</div></div></section>
+
+      {/* Academic history is displayed below Skills in a responsive education timeline. */}
+      <section id="education" className="section container">
+        <div className="section-kicker">03 / EDUCATION</div>
+        <div className="section-heading">
+          <div>
+            <h2>Academic <span className="gradient-text">foundation.</span></h2>
+            <p className="education-subtitle">Education and learning milestones.</p>
+          </div>
+        </div>
+        <div className="education-list">
+          <article className="education-item">
+            <div className="education-item-top"><span className="education-years">2022 – 2026</span><span className="education-level">BACHELOR&apos;S DEGREE</span></div>
+            <h3>Bachelor of Science in Data Science</h3>
+            <p className="education-institute">Khawaja Fareed University of Engineering and Information Technology (KFUEIT)</p>
+            <span className="education-location">Rahim Yar Khan</span>
+          </article>
+          <article className="education-item">
+            <div className="education-item-top"><span className="education-years">2020 – 2022</span><span className="education-level">INTERMEDIATE</span></div>
+            <h3>Intermediate (ICS)</h3>
+            <p className="education-institute">Alpine Group of Colleges</p>
+            <span className="education-location">Khanpur</span>
+          </article>
+          <article className="education-item">
+            <div className="education-item-top"><span className="education-years">2018 – 2020</span><span className="education-level">MATRICULATION</span></div>
+            <h3>Matriculation (Computer Science)</h3>
+            <p className="education-institute">Alpine Boys Secondary School</p>
+            <span className="education-location">Khanpur</span>
+          </article>
+        </div>
+      </section>
 
       <section id="projects" className="section container"><div className="section-kicker">03 / PROJECTS</div><div className="section-heading"><div><h2>Projects built with <span className="gradient-text">purpose.</span></h2><p className="selected-work-label">Selected Work</p></div></div><div className="filter-row">{categories.map((c)=><button key={c} onClick={()=>changeFilter(c)} className={`filter ${filter===c?'active':''}`}>{c}</button>)}</div>
       <div className="project-slider">

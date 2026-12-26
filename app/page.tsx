@@ -138,25 +138,16 @@ export default function Home() {
           <div className="hero-actions"><a className="button primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="button secondary" href="#contact">Get in touch <Mail size={16}/></a></div>
           <div className="social-row"><a href="https://github.com/faisalmajeed1361-lang" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><span className="location">Pakistan · Open to remote work</span></div>
         </div>
-        <motion.div className="hero-art" initial={{opacity:0,scale:.9,rotateY:-12}} animate={{opacity:1,scale:1,rotateY:0}} transition={{duration:.9,ease:'easeOut'}}>
-          {/* A layered 3D tech scene gives the hero a stronger visual identity. */}
-          <div className="holo-grid" aria-hidden="true"/>
-          <div className="orbit orbit-one"/><div className="orbit orbit-two"/>
-          <div className="cube-wrap" aria-hidden="true">
-            <div className="tech-cube">
-              <span className="cube-face cube-front">AI<span>01</span></span>
-              <span className="cube-face cube-back"/>
-              <span className="cube-face cube-right">ML</span>
-              <span className="cube-face cube-left"/>
-              <span className="cube-face cube-top">{"{ }"}</span>
-              <span className="cube-face cube-bottom"/>
-            </div>
+        <motion.div className="hero-art editorial-hero-art" initial={{opacity:0,y:24}} animate={{opacity:1,y:0}} transition={{duration:.8,ease:'easeOut'}}>
+          {/* Editorial portrait stage replaces the previous 3D cube composition. */}
+          <div className="portrait-backdrop" aria-hidden="true"><span>FM</span></div>
+          <div className="portrait-frame">
+            <div className="portrait-frame-top"><span>PORTFOLIO / 2026</span><span>01 — 04</span></div>
+            <img className="avatar profile-photo" src="/profile.jpg" alt="Faisal Majeed profile photo" />
+            <div className="portrait-frame-bottom"><strong>FAISAL<br/>MAJEED<span>.</span></strong><span>DATA SCIENCE<br/>AI & SOFTWARE</span></div>
           </div>
-          <div className="code-panel code-panel-left" aria-hidden="true"><span>PYTHON / AI</span><code>model.train()<br/>predict(data)</code><i/></div>
-          <div className="code-panel code-panel-right" aria-hidden="true"><span>BUILD / DEPLOY</span><code>const ideas =<br/>{"{ "}madeReal: true{" }"}</code><i/></div>
-          <div className="profile-card"><div className="profile-top"><span className="mini-dot"/><span className="mini-dot"/><span className="mini-dot"/></div><img className="avatar profile-photo" src="/profile.jpg" alt="Faisal Majeed profile photo" /><div className="profile-name">Faisal Majeed</div><div className="profile-role">AI Developer</div><div className="profile-line"/><div className="profile-tags"><span>AI</span><span>Next.js</span><span>Flutter</span></div></div>
-          <div className="float-chip chip-ai"><BrainCircuit size={17}/> AI & ML</div><div className="float-chip chip-code"><Code2 size={17}/> Software</div><div className="float-chip chip-spark"><Sparkles size={17}/> Creative thinking</div>
-          <div className="hero-coordinate" aria-hidden="true">29.3956° N&nbsp; / &nbsp;70.6152° E</div>
+          <div className="portrait-stamp"><span>IDEAS</span><strong>→</strong><span>INTO<br/>REALITY</span></div>
+          <div className="portrait-side-note">BUILDING WHAT&apos;S NEXT · PAKISTAN</div>
         </motion.div>
         <a className="scroll-cue" href="#about"><ArrowDown size={15}/> SCROLL TO EXPLORE</a>
       </section>

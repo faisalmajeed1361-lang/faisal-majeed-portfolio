@@ -56,3 +56,14 @@ a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.site{mi
 
 /* Display the uploaded profile photo inside the existing hero profile card. */
 .avatar.profile-photo{display:block;object-fit:cover;object-position:center;width:75px;height:75px;margin:27px auto 12px;border:2px solid var(--accent);border-radius:22px;background:var(--surface2);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 18%,transparent)}
+
+
+/* Education card placed beneath the About section content. */
+.education-block{margin-top:42px;padding:26px 30px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(120deg,var(--surface),var(--surface2));}
+.education-heading{display:flex;align-items:center;gap:15px}
+.education-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:var(--bg);color:var(--accent);font-size:22px}
+.education-heading .project-type{margin:0}
+.education-heading h3{margin:7px 0 0;font-size:18px;letter-spacing:-.025em}
+.education-institute{margin:18px 0 8px;color:var(--muted);font-size:13px;line-height:1.8}
+.education-years{display:inline-block;color:var(--accent);font:11px 'DM Mono',monospace;letter-spacing:.05em}
+@media(max-width:680px){.education-block{margin-top:28px;padding:22px}.education-heading h3{font-size:16px}}

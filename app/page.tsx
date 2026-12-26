@@ -106,6 +106,13 @@ export default function Home() {
 
   return (
     <main className={dark ? 'site dark' : 'site light'}>
+      {/* Decorative animated background layers stay behind all portfolio content. */}
+      <div className="ambient-background" aria-hidden="true">
+        <span className="ambient-orb ambient-orb-one" />
+        <span className="ambient-orb ambient-orb-two" />
+        <span className="ambient-orb ambient-orb-three" />
+        <span className="ambient-grid" />
+      </div>
       <header className="nav-wrap">
         <nav className="nav container">
           <a className="brand" href="#home"><span className="brand-mark">FM</span><span>FAISAL<span className="accent">.</span></span></a>

@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
-  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Moon, Sun,
+  ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Moon, Sun, Download,
   Code2, BrainCircuit, Smartphone, Database, Sparkles, ExternalLink
 } from 'lucide-react';
 
@@ -85,7 +85,9 @@ export default function Home() {
         <nav className="nav container">
           <a className="brand" href="#home"><span className="brand-mark">FM</span><span>FAISAL<span className="accent">.</span></span></a>
           <div className={`nav-links ${menu ? 'show' : ''}`}>
-            {['About', 'Skills', 'Projects', 'Journey', 'Contact'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenu(false)}>{item}</a>)}
+            {['About', 'Skills', 'Projects', 'Journey'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenu(false)}>{item}</a>)}
+            <span className="resume-nav-group"><a className="resume-nav-link" href="/resume.pdf" target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>Resume</a><a className="resume-download-icon" href="/resume.pdf" download="Faisal-Majeed-CV.pdf" aria-label="Download resume"><Download size={14}/></a></span>
+            <a href="#contact" onClick={() => setMenu(false)}>Contact</a>
           </div>
           <div className="nav-actions">
             <button className="icon-btn" aria-label="Toggle color theme" onClick={() => setDark(!dark)}>{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>
@@ -143,11 +145,11 @@ export default function Home() {
             <input id="contact-email" type="email" placeholder="Enter your email" value={contactEmail} onChange={(event) => setContactEmail(event.target.value)} required />
             <label htmlFor="contact-message">Your Message</label>
             <textarea id="contact-message" rows={5} placeholder="Write your message..." value={contactMessage} onChange={(event) => setContactMessage(event.target.value)} required />
-            <div className="slide-send">
+            <motion.div className="slide-send" whileHover={{ y: -5, scale: 1.025 }} whileTap={{ scale: 0.99 }} transition={{ type: 'spring', stiffness: 280, damping: 18 }}>
               <div className="slide-label">{sending ? 'Sending message...' : 'Slide to send message'}</div>
               <input aria-label="Slide to send message" type="range" min="0" max="100" value={slideValue} disabled={sending} onChange={(event) => { const nextValue = Number(event.target.value); setSlideValue(nextValue); if (nextValue === 100) void sendContactMessage(); }} />
               <div className="slide-hint"><span>DRAG TO THE RIGHT</span><span>SEND <ArrowUpRight size={13}/></span></div>
-            </div>
+            </motion.div>
             {sendStatus && <p className={sendStatus.startsWith('Message sent') ? 'form-status success' : 'form-status'} role="status">{sendStatus}</p>}
           </form>
         </div>

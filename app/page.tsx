@@ -19,10 +19,11 @@ const projects = [
 ];
 
 const skills = [
-  { title: 'AI & Machine Learning', detail: 'AI applications · ML concepts · CNN prototypes', icon: BrainCircuit },
-  { title: 'Web Development', detail: 'Next.js · React · TypeScript · Django · REST APIs', icon: Code2 },
-  { title: 'Mobile Development', detail: 'Flutter · Dart · Responsive UI', icon: Smartphone },
-  { title: 'Databases & Tools', detail: 'PostgreSQL · Hive · Git · GitHub', icon: Database },
+  { title: 'Languages', detail: 'Python · SQL · Node.js', icon: Code2 },
+  { title: 'AI & Data', detail: 'Machine Learning · Deep Learning · NLP · EDA · ETL · LLM · Prompt Engineering', icon: BrainCircuit },
+  { title: 'Frameworks & Databases', detail: 'Django · Flask · FastAPI · Streamlit · PostgreSQL · Next.js · React · TypeScript · REST APIs', icon: Database },
+  { title: 'Cloud & Tools', detail: 'Azure · Docker · Git · GitHub · Google Colab · Flutter · Dart · Hive', icon: Smartphone },
+  { title: 'Leadership', detail: 'Team Leadership · Problem Solving · Communication', icon: Sparkles },
 ];
 
 export default function Home() {

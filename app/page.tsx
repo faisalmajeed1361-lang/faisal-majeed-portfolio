@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Moon, Sun, Download,
@@ -28,6 +28,16 @@ const skills = [
 export default function Home() {
   const [dark, setDark] = useState(true);
   const [menu, setMenu] = useState(false);
+  // Show the compact FM home shortcut after the visitor starts scrolling.
+  const [showScrollLogo, setShowScrollLogo] = useState(false);
+
+  useEffect(() => {
+    // Track page scroll and reveal the FM shortcut after a small scroll distance.
+    const handleScroll = () => setShowScrollLogo(window.scrollY > 120);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
   const [filter, setFilter] = useState('All');
   // Contact form fields and UI status.
   const [contactName, setContactName] = useState('');
@@ -85,6 +95,7 @@ export default function Home() {
         <nav className="nav container">
           <a className="brand" href="#home"><span className="brand-mark">FM</span><span>FAISAL<span className="accent">.</span></span></a>
           <div className={`nav-links ${menu ? 'show' : ''}`}>
+            {showScrollLogo && <a className="scroll-fm-mark" href="#home" aria-label="Back to top" title="Back to top" onClick={() => setMenu(false)}>FM</a>}
             {['About', 'Skills', 'Projects', 'Journey'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenu(false)}>{item}</a>)}
             <a href="#contact" onClick={() => setMenu(false)}>Contact</a>
             <span className="resume-nav-group"><a className="resume-nav-link" href="/resume.pdf" target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>Resume</a><a className="resume-download-icon" href="/resume.pdf" download="Faisal-Majeed-CV.pdf" aria-label="Download resume"><Download size={14}/></a></span>
@@ -100,8 +111,8 @@ export default function Home() {
       <section id="home" className="hero container">
         <div className="hero-copy">
           <motion.div initial={{opacity:0,y:12}} animate={{opacity:1,y:0}} transition={{duration:.5}} className="eyebrow"><span className="status-dot"/> AVAILABLE FOR OPPORTUNITIES</motion.div>
-          <motion.h1 initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.6}}>Building useful<br/><span className="gradient-text">AI-powered</span> experiences.</motion.h1>
-          <p className="hero-sub">I&apos;m <strong>Faisal Majeed</strong>, an AI developer and software builder focused on turning ideas into practical digital products across AI, web and mobile.</p>
+          <motion.h1 className="hero-title" initial={{opacity:0,y:20}} animate={{opacity:1,y:0}} transition={{duration:.6}}>Hi, I&apos;m<br/><span className="gradient-text hero-name">Faisal Majeed.</span></motion.h1>
+          <p className="hero-sub"><strong className="hero-role">A Data Scientist and AI/ML Developer</strong> and software builder focused on turning ideas into practical digital products across AI, web and mobile.</p>
           <div className="hero-actions"><a className="button primary" href="#projects">Explore my work <ArrowUpRight size={17}/></a><a className="button secondary" href="#contact">Get in touch <Mail size={16}/></a></div>
           <div className="social-row"><a href="https://github.com/faisalmajeed1361-lang" target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a><a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin size={17}/> LinkedIn</a><span className="location">Pakistan · Open to remote work</span></div>
         </div>

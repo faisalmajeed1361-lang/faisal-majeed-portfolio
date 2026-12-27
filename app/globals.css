@@ -536,3 +536,18 @@ html{scroll-behavior:smooth;}
 .site.light .internship-feature-watermark{color:rgba(71,123,32,.07)}
 @media(max-width:680px){.internship-feature-top{padding:19px 18px 0}.internship-feature-body{padding:18px 18px 22px}.internship-facts{grid-template-columns:1fr 1fr}.internship-facts>div{padding:12px 10px}.internship-facts strong{font-size:10px}.certificate-document{grid-template-columns:36px 1fr auto;gap:10px;padding:15px 2px}.certificate-document-copy small{font-size:9px}.certificate-view{font-size:8px}}
 @media(max-width:390px){.certificate-view{gap:3px}.certificate-document{grid-template-columns:32px 1fr auto;gap:8px}.certificate-document-icon{width:32px;height:32px}}
+
+
+/* Oversized closing signature inspired by cinematic portfolio end cards. */
+.closing-signature{position:relative;overflow:hidden;padding:clamp(52px,8vw,105px) 0 28px;border-top:1px solid var(--line);background:var(--bg)}
+.closing-signature::before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 15%,color-mix(in srgb,var(--accent) 7%,transparent) 50%,transparent 85%);pointer-events:none}
+.closing-signature-top,.closing-signature-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:18px;width:min(94%,1400px);margin:0 auto;color:var(--muted);font:800 9px 'DM Mono',monospace;letter-spacing:.17em}
+.closing-signature-name{position:relative;display:block;width:max-content;max-width:100%;margin:20px auto 16px;color:var(--text);font:900 clamp(54px,13.5vw,205px)/.82 'Space Grotesk',Inter,sans-serif;letter-spacing:-.105em;white-space:nowrap;text-align:center;text-decoration:none;transition:color .3s,transform .3s}
+.closing-signature-name span{color:var(--accent)}
+.closing-signature-name:hover{color:var(--accent);transform:translateY(-5px)}
+.closing-signature-name:hover span{color:var(--text)}
+.closing-signature-bottom{align-items:center;padding-top:22px;border-top:1px solid var(--line)}
+.closing-signature-bottom a{color:var(--accent);text-decoration:none}
+.site.light .closing-signature-name{color:#172019}
+@media(max-width:680px){.closing-signature{padding-top:65px}.closing-signature-top,.closing-signature-bottom{width:calc(100% - 36px);font-size:7px;letter-spacing:.1em}.closing-signature-name{font-size:clamp(47px,13vw,88px);letter-spacing:-.1em;margin:26px auto 23px}.closing-signature-top span:last-child{text-align:right}.closing-signature-bottom{padding-top:17px}}
+@media(prefers-reduced-motion:reduce){.closing-signature-name{transition:none}}

@@ -142,7 +142,6 @@ export default function Home() {
           {/* Editorial portrait stage replaces the previous 3D cube composition. */}
           <div className="portrait-backdrop" aria-hidden="true"><span>FM</span></div>
           <div className="portrait-frame">
-            <div className="portrait-frame-top"><span>PORTFOLIO / 2026</span><span>01 — 04</span></div>
             <img className="avatar profile-photo" src="/profile.jpg" alt="Faisal Majeed profile photo" />
             <div className="portrait-frame-bottom"><strong>FAISAL<br/>MAJEED<span>.</span></strong><strong className="portrait-disciplines">DATA SCIENCE<br/>AI &amp; SOFTWARE</strong></div>
           </div>

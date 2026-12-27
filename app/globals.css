@@ -502,3 +502,37 @@ html{scroll-behavior:smooth;}
 @media(max-width:680px){
   .section-kicker{font-size:11px!important;letter-spacing:.13em!important}
 }
+
+
+/* === INTERNSHIP CERTIFICATES — editorial list inspired by the reference video === */
+.certificates-section .section-heading{margin-bottom:34px}
+.internship-feature{position:relative;display:grid;grid-template-columns:1fr;overflow:hidden;border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:5px;background:linear-gradient(120deg,var(--surface2),var(--surface));box-shadow:0 24px 70px #00000018}
+.internship-feature-top{display:flex;align-items:center;justify-content:space-between;padding:24px 28px 0}
+.certificate-icon{display:grid;place-items:center;width:48px;height:48px;border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:4px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent)}
+.certificate-verified{display:flex;align-items:center;gap:7px;color:var(--accent);font:800 9px 'DM Mono',monospace;letter-spacing:.12em}
+.internship-feature-body{position:relative;z-index:1;padding:22px 28px 30px;max-width:850px}
+.internship-overline{color:var(--accent);font:800 9px 'DM Mono',monospace;letter-spacing:.18em}
+.internship-feature-body h3{margin:10px 0 12px;font:700 clamp(25px,3.5vw,38px)/1.1 'Space Grotesk',sans-serif;letter-spacing:-.055em}
+.internship-summary{max-width:700px;color:var(--muted);font-size:13px;line-height:1.9}
+.internship-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:25px 0 26px;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.internship-facts>div{display:flex;flex-direction:column;gap:8px;padding:15px 17px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.internship-facts span{color:var(--muted);font:8px 'DM Mono',monospace;letter-spacing:.12em}
+.internship-facts strong{color:var(--text);font-size:12px;font-weight:700}
+.certificate-primary-link{display:inline-flex;align-items:center;gap:10px;padding:13px 17px;border-radius:3px;background:var(--accent);color:#11180c;font-size:10px;font-weight:900;letter-spacing:.07em;text-transform:uppercase;transition:transform .2s,box-shadow .2s}
+.certificate-primary-link:hover{transform:translateY(-3px);box-shadow:0 12px 28px color-mix(in srgb,var(--accent) 22%,transparent)}
+.internship-feature-watermark{position:absolute;right:2%;bottom:-24%;color:color-mix(in srgb,var(--accent) 7%,transparent);font:900 clamp(180px,30vw,360px)/.8 'Space Grotesk',sans-serif;letter-spacing:-.12em;pointer-events:none}
+.certificate-documents-heading{display:flex;align-items:end;justify-content:space-between;margin:42px 0 15px}
+.certificate-documents-heading h3{margin:7px 0 0;font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-.04em}
+.certificate-documents-heading>span{color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:.13em}
+.certificate-document-list{border-top:1px solid var(--line)}
+.certificate-document{display:grid;grid-template-columns:42px 1fr auto;align-items:center;gap:16px;padding:18px 8px;border-bottom:1px solid var(--line);transition:background .2s,padding .2s}
+.certificate-document:hover{padding-left:15px;padding-right:15px;background:color-mix(in srgb,var(--accent) 5%,transparent)}
+.certificate-document-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:3px;color:var(--accent)}
+.certificate-document-copy{display:flex;flex-direction:column;gap:5px}
+.certificate-document-copy strong{font-size:13px;font-weight:800;color:var(--text)}
+.certificate-document-copy small{max-width:650px;color:var(--muted);font-size:10px;line-height:1.7}
+.certificate-view{display:flex;align-items:center;gap:7px;color:var(--accent);font:800 9px 'DM Mono',monospace;letter-spacing:.1em}
+.site.light .internship-feature{background:linear-gradient(120deg,#f0f5e9,var(--surface))}
+.site.light .internship-feature-watermark{color:rgba(71,123,32,.07)}
+@media(max-width:680px){.internship-feature-top{padding:19px 18px 0}.internship-feature-body{padding:18px 18px 22px}.internship-facts{grid-template-columns:1fr 1fr}.internship-facts>div{padding:12px 10px}.internship-facts strong{font-size:10px}.certificate-document{grid-template-columns:36px 1fr auto;gap:10px;padding:15px 2px}.certificate-document-copy small{font-size:9px}.certificate-view{font-size:8px}}
+@media(max-width:390px){.certificate-view{gap:3px}.certificate-document{grid-template-columns:32px 1fr auto;gap:8px}.certificate-document-icon{width:32px;height:32px}}

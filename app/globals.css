@@ -630,3 +630,182 @@ html{scroll-behavior:smooth;}
 .site.light .closing-signature-name{color:rgba(23,32,51,.34)}
 .site.light .closing-signature-name span{color:rgba(37,99,235,.58)}
 .site.light .closing-signature-name:hover{color:rgba(23,32,51,.46)}
+
+
+/* === POLISHED EDITORIAL REFRESH: slate, cobalt & soft cyan === */
+/* Refine the existing palette with a calmer canvas and a more distinctive accent. */
+.site{
+  --bg:#F5F7FB;
+  --surface:#FFFFFF;
+  --surface2:#EAF0F8;
+  --text:#152238;
+  --muted:#68778D;
+  --line:rgba(21,34,56,.11);
+  --accent:#315FEA;
+  --accent2:#16A6C7;
+  background:var(--bg);
+}
+.site.light{
+  --bg:#F5F7FB;
+  --surface:#FFFFFF;
+  --surface2:#EAF0F8;
+  --text:#152238;
+  --muted:#68778D;
+  --line:rgba(21,34,56,.11);
+  --accent:#315FEA;
+  --accent2:#16A6C7;
+}
+.site.dark{
+  --bg:#0B1424;
+  --surface:#111F33;
+  --surface2:#1A2B43;
+  --text:#EDF4FF;
+  --muted:#A4B3C8;
+  --line:rgba(210,226,248,.12);
+  --accent:#78A0FF;
+  --accent2:#55D0DD;
+}
+.site>.ambient-background{
+  background:
+    radial-gradient(ellipse at 12% 8%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 34%),
+    radial-gradient(ellipse at 88% 34%,color-mix(in srgb,var(--accent2) 7%,transparent),transparent 30%),
+    var(--bg);
+}
+.ambient-grid{opacity:.055}
+.ambient-orb{filter:blur(70px);opacity:.14}
+.nav-wrap{
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  border-bottom:1px solid var(--line);
+  backdrop-filter:blur(18px);
+}
+.nav{min-height:78px}
+.brand{letter-spacing:.055em}
+.brand-mark{
+  border-radius:10px;
+  box-shadow:0 7px 18px color-mix(in srgb,var(--accent) 20%,transparent);
+}
+.nav-links a{transition:color .2s ease,opacity .2s ease}
+.nav-links a:hover{color:var(--accent)}
+.nav-cta,.button.primary,.certificate-primary-link{
+  border-radius:8px;
+  background:linear-gradient(120deg,var(--accent),color-mix(in srgb,var(--accent) 68%,var(--accent2)));
+  box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 16%,transparent);
+}
+.icon-btn,.button.secondary{border-radius:9px}
+.hero{min-height: min(850px,calc(100vh - 78px))}
+.hero-copy>.eyebrow{
+  padding:10px 13px;
+  width:max-content;
+  max-width:100%;
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:color-mix(in srgb,var(--surface) 78%,transparent);
+}
+.hero h1{letter-spacing:-.075em}
+.hero-name{
+  background:linear-gradient(105deg,var(--accent) 8%,var(--accent2) 95%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  -webkit-text-fill-color:transparent;
+}
+.hero-sub{font-size:15px;max-width:560px}
+.hero-actions .button{border-radius:9px}
+.social-row a{transition:color .2s ease,transform .2s ease}
+.social-row a:hover{color:var(--accent);transform:translateY(-2px)}
+.portrait-backdrop{
+  border-radius:18px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--accent) 15%,var(--surface2)),color-mix(in srgb,var(--accent2) 12%,var(--surface)));
+}
+.portrait-frame{
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:20px 24px 0 color-mix(in srgb,var(--accent) 10%,transparent),0 24px 65px #101c3020;
+  transform:rotate(-2deg);
+}
+.portrait-frame:hover{transform:rotate(0) translateY(-7px)}
+.avatar.profile-photo{border-radius:5px}
+.portrait-stamp{
+  border-radius:22px;
+  transform:rotate(7deg);
+  box-shadow:0 14px 35px color-mix(in srgb,var(--text) 12%,transparent);
+}
+.section-kicker{letter-spacing:.19em!important}
+.section-heading h2{letter-spacing:-.065em}
+.section-muted{
+  background:color-mix(in srgb,var(--surface) 76%,var(--bg));
+  border-color:var(--line);
+}
+.skill-card,.education-item,.project-card-active,.contact-panel{
+  border:1px solid var(--line);
+  border-radius:14px;
+  box-shadow:0 8px 28px color-mix(in srgb,var(--text) 4%,transparent);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.skill-card:hover,.education-item:hover{
+  transform:translateY(-5px);
+  border-color:color-mix(in srgb,var(--accent) 45%,var(--line));
+  box-shadow:0 16px 38px color-mix(in srgb,var(--accent) 9%,transparent);
+}
+.skill-icon{
+  border-radius:11px;
+  background:color-mix(in srgb,var(--accent) 9%,var(--surface2));
+}
+.skill-tag{border-radius:6px}
+.filter{border-radius:999px}
+.filter.active{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+.project-card-active{
+  border-radius:16px;
+  box-shadow:0 22px 55px color-mix(in srgb,var(--text) 8%,transparent);
+}
+.project-icon{border-radius:10px}
+.project-arrow{border-radius:10px}
+.project-dot{border-radius:99px}
+.internship-feature{
+  border-radius:16px;
+  box-shadow:0 18px 48px color-mix(in srgb,var(--text) 6%,transparent);
+}
+.certificate-icon,.certificate-document-icon{border-radius:10px}
+.certificate-primary-link{border-radius:9px}
+.certificate-document{border-radius:8px}
+.contact-panel{
+  background:
+    radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--accent) 8%,transparent),transparent 42%),
+    var(--surface);
+}
+.contact-links a,.slide-send{border-radius:9px}
+.contact-form input:not([type="range"]),.contact-form textarea{border-radius:9px}
+.closing-signature{background:var(--bg)}
+.closing-signature::before{
+  background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 62%);
+}
+.site.light .portrait-frame-bottom .portrait-disciplines{
+  background:#EAF1FF;
+  color:#244DC4;
+  border-color:#D3DFFF;
+  border-right-color:#315FEA;
+}
+.site.light .internship-feature{
+  background:linear-gradient(125deg,#EEF3FF,#FFFFFF 72%);
+}
+.site.light .internship-feature-watermark{color:rgba(49,95,234,.055)}
+.site.light .closing-signature-name{color:rgba(21,34,56,.34)}
+.site.light .closing-signature-name span{color:rgba(49,95,234,.58)}
+.site.dark .portrait-frame{box-shadow:20px 24px 0 rgba(120,160,255,.09),0 24px 65px #0005}
+.site.dark .internship-feature{background:linear-gradient(125deg,#172943,#111F33 72%)}
+.site.dark .contact-panel{background:radial-gradient(ellipse at 100% 0%,rgba(120,160,255,.11),transparent 42%),var(--surface)}
+@media(max-width:680px){
+  .nav{min-height:68px}
+  .hero{min-height:auto}
+  .hero-copy>.eyebrow{font-size:9px}
+  .hero-sub{font-size:14px}
+  .portrait-frame{border-radius:10px}
+  .section-muted{background:var(--surface)}
+}
+@media(prefers-reduced-motion:reduce){
+  .skill-card,.education-item,.social-row a{transition:none}
+}

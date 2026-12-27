@@ -571,62 +571,62 @@ html{scroll-behavior:smooth;}
 }
 
 
-/* === REFINED OXBLOOD + GRAPHITE: neutral, professional palette === */
-/* Keep the default light appearance crisp and understated; the theme toggle still enables dark mode. */
+/* === SLATE + ELECTRIC BLUE: clean, modern professional portfolio === */
+/* Light mode is the default; the existing theme toggle keeps dark mode available. */
 .site{
-  --bg:#F4F2F0;
+  --bg:#F3F6FA;
   --surface:#FFFFFF;
-  --surface2:#EAE6E3;
-  --text:#282528;
-  --muted:#716A6D;
-  --line:rgba(48,39,44,.14);
-  --accent:#713B4B;
-  --accent2:#9A6876;
+  --surface2:#E8EEF5;
+  --text:#172033;
+  --muted:#64748B;
+  --line:rgba(23,32,51,.13);
+  --accent:#2563EB;
+  --accent2:#60A5FA;
   background:var(--bg);
   color:var(--text);
 }
 .site.light{
-  --bg:#F4F2F0;
+  --bg:#F3F6FA;
   --surface:#FFFFFF;
-  --surface2:#EAE6E3;
-  --text:#282528;
-  --muted:#716A6D;
-  --line:rgba(48,39,44,.14);
-  --accent:#713B4B;
-  --accent2:#9A6876;
+  --surface2:#E8EEF5;
+  --text:#172033;
+  --muted:#64748B;
+  --line:rgba(23,32,51,.13);
+  --accent:#2563EB;
+  --accent2:#60A5FA;
 }
 .site.dark{
-  --bg:#171518;
-  --surface:#211E22;
-  --surface2:#2C272D;
-  --text:#F2EEF0;
-  --muted:#B5AEB2;
-  --line:rgba(242,232,237,.13);
-  --accent:#B47B8B;
-  --accent2:#8D596B;
+  --bg:#101827;
+  --surface:#172235;
+  --surface2:#202F45;
+  --text:#F1F5F9;
+  --muted:#A6B4C8;
+  --line:rgba(226,236,249,.13);
+  --accent:#60A5FA;
+  --accent2:#93C5FD;
 }
 .site>.ambient-background{background:var(--bg)}
 .site>.ambient-background::after{opacity:.025;filter:grayscale(1)}
-.ambient-grid{opacity:.03}
+.ambient-grid{opacity:.035}
 .nav-wrap{background:color-mix(in srgb,var(--bg) 95%,transparent);border-bottom-color:var(--line)}
 .brand-mark{background:var(--accent);border-color:var(--accent);color:#fff}
 .nav-cta,.button.primary,.certificate-primary-link{background:var(--accent);color:#fff}
-.button.primary:hover{box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 15%,transparent)}
+.button.primary:hover{box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 16%,transparent)}
 .portrait-backdrop{background:color-mix(in srgb,var(--accent) 12%,var(--surface2))}
 .portrait-backdrop span{color:var(--accent);opacity:.09}
-.portrait-stamp{background:var(--surface);border-color:var(--line);color:var(--accent);box-shadow:0 8px 22px #28252812}
+.portrait-stamp{background:var(--surface);border-color:var(--line);color:var(--accent);box-shadow:0 8px 22px #17203312}
 .section-muted{background:var(--surface)}
 .skill-card,.education-item,.project-card-active,.contact-panel{background:var(--surface)}
 .skill-icon{background:var(--surface2)}
 .skill-tag:hover,.certificate-document:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .site.light .portrait-frame-bottom .portrait-disciplines{
-  background:#EEE7E9;
-  color:#713B4B;
-  border-color:#D9C9CE;
-  border-right-color:#713B4B;
+  background:#E8EEF5;
+  color:#1D4ED8;
+  border-color:#CBD8E8;
+  border-right-color:#2563EB;
 }
-.site.light .internship-feature{background:linear-gradient(120deg,#EEE8E7,#FFFFFF)}
-.site.light .internship-feature-watermark{color:rgba(113,59,75,.05)}
-.site.light .closing-signature-name{color:rgba(40,37,40,.34)}
-.site.light .closing-signature-name span{color:rgba(113,59,75,.58)}
-.site.light .closing-signature-name:hover{color:rgba(40,37,40,.46)}
+.site.light .internship-feature{background:linear-gradient(120deg,#EAF0F8,#FFFFFF)}
+.site.light .internship-feature-watermark{color:rgba(37,99,235,.05)}
+.site.light .closing-signature-name{color:rgba(23,32,51,.34)}
+.site.light .closing-signature-name span{color:rgba(37,99,235,.58)}
+.site.light .closing-signature-name:hover{color:rgba(23,32,51,.46)}

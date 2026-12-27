@@ -992,3 +992,156 @@ html{scroll-behavior:smooth;}
   .site .portrait-frame{box-shadow:9px 10px 0 rgba(213,255,69,.13),0 22px 48px rgba(0,0,0,.28)}
 }
 
+
+
+/* === REFINED EDITORIAL THEME: SOFT WHITE / CHARCOAL / STEEL BLUE === */
+/* Keep the whole page visually consistent, with restrained contrast and calm surfaces. */
+.site.light{
+  --bg:#F7F8FA;
+  --surface:#FFFFFF;
+  --surface2:#EEF1F5;
+  --text:#202631;
+  --muted:#697586;
+  --line:rgba(32,38,49,.11);
+  --accent:#58718F;
+  --accent2:#8298B2;
+  background:var(--bg);
+  color:var(--text);
+}
+.site.light #home,.site.light #about,.site.light #skills,.site.light #education,
+.site.light #projects,.site.light #experience,.site.light #certificates,
+.site.light #contact,.site.light .closing-signature{
+  --bg:#F7F8FA;--surface:#FFFFFF;--surface2:#EEF1F5;
+  --text:#202631;--muted:#697586;--line:rgba(32,38,49,.11);
+  --accent:#58718F;--accent2:#8298B2;
+  color:var(--text);background:var(--bg);
+}
+.site.light #skills,.site.light #experience,.site.light #contact,
+.site.light #education,.site.light #projects,.site.light #certificates{
+  border-color:var(--line);
+}
+.site.light .nav-wrap{
+  background:rgba(247,248,250,.88);border-color:var(--line);
+}
+.site.light .brand,.site.light .nav-links a,.site.light .icon-btn{color:var(--text)}
+.site.light .brand-mark{
+  color:#fff;background:#58718F;border-color:#58718F;border-radius:9px;box-shadow:none;
+}
+.site.light .nav-cta,.site.light .button.primary,.site.light .certificate-primary-link{
+  color:#fff;background:#58718F;border:1px solid #58718F;box-shadow:none;border-radius:9px;
+}
+.site.light .button.secondary,.site.light .icon-btn{
+  color:var(--text);border-color:var(--line);border-radius:9px;
+}
+.site.light .hero h1,.site.light .section-heading h2{letter-spacing:-.065em}
+.site.light .gradient-text,
+.site.light #home .hero-name,.site.light .section-heading .gradient-text{
+  background:linear-gradient(100deg,#526B88,#8298B2);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+}
+.site.light .eyebrow,.site.light .section-kicker,.site.light .project-type,
+.site.light .project-number,.site.light .scroll-cue{color:#58718F}
+.site.light .hero-copy>.eyebrow{
+  color:#526B88;background:#EDF1F6;border:1px solid #DCE3EC;border-radius:6px;
+}
+.site.light .status-dot,.site.light .mini-dot{background:#6D927C;box-shadow:0 0 9px rgba(109,146,124,.28)}
+.site.light .portrait-backdrop{background:linear-gradient(145deg,#E7ECF2,#F5F7FA);border-radius:12px}
+.site.light .portrait-backdrop span{color:#58718F;opacity:.12}
+.site.light .portrait-frame{
+  border:1px solid rgba(32,38,49,.12);border-radius:12px;
+  box-shadow:12px 12px 0 rgba(88,113,143,.10),0 22px 55px rgba(32,38,49,.10);
+}
+.site.light .portrait-frame-bottom .portrait-disciplines{
+  color:#526B88;background:#EDF1F6;border-color:#DCE3EC;border-right-color:#58718F;
+}
+.site.light .portrait-stamp{color:#fff;background:#58718F;border-color:#58718F;box-shadow:0 10px 24px rgba(32,38,49,.12)}
+.site.light .skill-card,.site.light .education-item,.site.light .project-card-active,
+.site.light .internship-feature,.site.light .contact-panel,.site.light .stat{
+  color:var(--text);background:#fff;border:1px solid var(--line);
+  border-radius:12px;box-shadow:0 8px 28px rgba(32,38,49,.045);
+}
+.site.light .skill-card:hover,.site.light .education-item:hover{
+  border-color:rgba(88,113,143,.35);box-shadow:0 14px 34px rgba(32,38,49,.07);
+}
+.site.light .skill-icon,.site.light .certificate-icon,.site.light .certificate-document-icon{
+  color:#58718F;background:#EEF1F5;border-color:#E1E6ED;border-radius:9px;
+}
+.site.light .skill-tag{color:#586577;background:#F2F4F7;border-color:#E4E8ED;border-radius:6px}
+.site.light .filter{color:#586577;border-color:#DCE2E9;border-radius:8px}
+.site.light .filter.active{color:#fff;background:#58718F;border-color:#58718F}
+.site.light .project-card-back{background:#EDF0F4;border-color:#E1E5EB}
+.site.light .project-arrow{color:#fff;background:#58718F;border-radius:9px}
+.site.light .internship-feature{background:linear-gradient(120deg,#F0F3F7,#fff 72%)}
+.site.light .internship-feature-watermark{color:rgba(88,113,143,.055)}
+.site.light .certificate-verified,.site.light .certificate-view,
+.site.light .internship-overline,.site.light .education-years,.site.light .education-level{color:#58718F}
+.site.light .contact-panel{background:#fff}
+.site.light .contact-form input,.site.light .contact-form textarea{
+  color:var(--text);background:#F7F8FA;border:1px solid #E1E5EB;border-radius:8px;
+}
+.site.light .contact-links a{color:var(--text);background:#F7F8FA;border:1px solid #E1E5EB;border-radius:8px}
+.site.light .slide-send{color:#fff;background:#58718F;border-radius:8px}
+.site.light .closing-signature{background:#202631;color:#F7F8FA}
+.site.light .closing-signature-name{color:rgba(247,248,250,.34)}
+.site.light .closing-signature-name span{color:#8298B2}
+.site.light .footer{background:#F7F8FA;color:#202631}
+.site.light .footer-credit{color:#697586}
+.site.light .ambient-background{opacity:.10}
+
+/* Dark mode uses the same restrained blue accent, not a separate loud palette. */
+.site.dark{
+  --bg:#171C24;--surface:#202733;--surface2:#293342;
+  --text:#F0F2F5;--muted:#AAB4C2;--line:rgba(240,242,245,.12);
+  --accent:#91A8C4;--accent2:#B5C4D6;
+  background:var(--bg);color:var(--text);
+}
+.site.dark #home,.site.dark #about,.site.dark #skills,.site.dark #education,
+.site.dark #projects,.site.dark #experience,.site.dark #certificates,
+.site.dark #contact,.site.dark .closing-signature{
+  --bg:#171C24;--surface:#202733;--surface2:#293342;
+  --text:#F0F2F5;--muted:#AAB4C2;--line:rgba(240,242,245,.12);
+  --accent:#91A8C4;--accent2:#B5C4D6;
+  color:var(--text);background:var(--bg);
+}
+.site.dark .nav-wrap{background:rgba(23,28,36,.9);border-color:var(--line)}
+.site.dark .brand,.site.dark .nav-links a,.site.dark .icon-btn{color:var(--text)}
+.site.dark .brand-mark,.site.dark .nav-cta,.site.dark .button.primary,
+.site.dark .certificate-primary-link,.site.dark .project-arrow,.site.dark .slide-send{
+  color:#17202B;background:#B5C4D6;border-color:#B5C4D6;box-shadow:none;
+}
+.site.dark .button.secondary,.site.dark .icon-btn{color:var(--text);border-color:var(--line)}
+.site.dark .gradient-text,.site.dark .hero-name{
+  background:linear-gradient(100deg,#91A8C4,#D0D9E4);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+}
+.site.dark .eyebrow,.site.dark .section-kicker,.site.dark .project-type,
+.site.dark .project-number,.site.dark .scroll-cue{color:#B5C4D6}
+.site.dark .skill-card,.site.dark .education-item,.site.dark .project-card-active,
+.site.dark .internship-feature,.site.dark .contact-panel,.site.dark .stat{
+  color:var(--text);background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;box-shadow:0 12px 34px rgba(0,0,0,.12);
+}
+.site.dark .skill-icon,.site.dark .certificate-icon,.site.dark .certificate-document-icon{
+  color:#B5C4D6;background:var(--surface2);border-color:var(--line);border-radius:9px;
+}
+.site.dark .skill-tag,.site.dark .filter,.site.dark .contact-links a{
+  color:#D3DAE4;background:var(--surface2);border-color:var(--line);
+}
+.site.dark .filter.active{color:#17202B;background:#B5C4D6;border-color:#B5C4D6}
+.site.dark .project-card-back{background:#252E3B;border-color:var(--line)}
+.site.dark .internship-feature{background:linear-gradient(120deg,#263243,#202733 72%)}
+.site.dark .internship-feature-watermark{color:rgba(181,196,214,.06)}
+.site.dark .contact-form input,.site.dark .contact-form textarea{
+  color:var(--text);background:var(--surface2);border:1px solid var(--line);
+}
+.site.dark .closing-signature{background:#11161D;color:var(--text)}
+.site.dark .closing-signature-name{color:rgba(240,242,245,.34)}
+.site.dark .closing-signature-name span{color:#B5C4D6}
+.site.dark .footer{background:#171C24;color:var(--text)}
+.site.dark .footer-credit{color:var(--muted)}
+.site.dark .ambient-background{opacity:.12}
+@media(max-width:680px){
+  .site.light .nav-links{background:#fff}
+  .site.dark .nav-links{background:#202733}
+  .site.light .portrait-frame,.site.dark .portrait-frame{box-shadow:8px 9px 0 rgba(88,113,143,.10),0 18px 40px rgba(0,0,0,.12)}
+}

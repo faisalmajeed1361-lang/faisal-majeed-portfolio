@@ -558,7 +558,7 @@ html{scroll-behavior:smooth;}
   font-size:clamp(42px,9vw,138px);
   color:color-mix(in srgb,var(--text) 38%,transparent);
   opacity:.58;
-  letter-spacing:-.095em;
+  letter-spacing:.015em;
 }
 .closing-signature-name span{color:color-mix(in srgb,var(--accent) 48%,transparent)}
 .closing-signature-name:hover{

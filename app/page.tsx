@@ -152,6 +152,7 @@ export default function Home() {
       </section>
 
       <section id="about" className="section container">
+        <div className="section-kicker">01 / ABOUT</div>
         <div className="section-heading"><h2>Curiosity into <span className="gradient-text">creation.</span></h2><p>I enjoy solving real problems with thoughtful engineering and clean, usable interfaces.</p></div>
         <div className="about-grid"><div className="about-main"><p className="large-copy">I&apos;m a developer who enjoys working across the stack — from backend logic and data to polished frontend experiences and mobile applications.</p><p>My projects explore practical use cases in healthcare, productivity, travel, restaurant operations and AI-assisted experiences. I value learning by building, iterating and shipping working products.</p></div><div className="stat-grid"><div className="stat"><strong>07</strong><span>Portfolio projects</span></div><div className="stat"><strong>04</strong><span>Core focus areas</span></div><div className="stat"><strong>∞</strong><span>Ideas to explore</span></div><div className="stat"><strong>01</strong><span>Build mindset</span></div></div></div>
       </section>
@@ -160,7 +161,6 @@ export default function Home() {
 
       {/* Academic history is displayed below Skills in a responsive education timeline. */}
       <section id="education" className="section container">
-        <div className="section-kicker">03 / EDUCATION</div>
         <div className="section-heading">
           <div>
             <h2>Academic <span className="gradient-text">foundation.</span></h2>

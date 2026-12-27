@@ -1145,3 +1145,19 @@ html{scroll-behavior:smooth;}
   .site.dark .nav-links{background:#202733}
   .site.light .portrait-frame,.site.dark .portrait-frame{box-shadow:8px 9px 0 rgba(88,113,143,.10),0 18px 40px rgba(0,0,0,.12)}
 }
+
+
+/* About section: make the four statistic labels clearer and easier to read. */
+.site #about .stat span{
+  display:block;
+  margin-top:7px;
+  font-family:Inter,Arial,sans-serif;
+  font-size:12px;
+  line-height:1.4;
+  font-weight:700;
+  letter-spacing:.015em;
+  text-transform:none;
+}
+@media(max-width:680px){
+  .site #about .stat span{font-size:11.5px}
+}

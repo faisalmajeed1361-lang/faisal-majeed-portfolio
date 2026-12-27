@@ -457,3 +457,33 @@ html{scroll-behavior:smooth;}
    that prevents position:sticky from following the page scroll. */
 .site{overflow:clip!important}
 .nav-wrap{position:sticky!important;top:0!important;left:auto!important;right:auto!important;width:100%;z-index:100!important}
+
+
+/* Refresh the portrait discipline label with a stronger editorial look. */
+.portrait-frame-bottom .portrait-disciplines{
+  display:inline-block;
+  padding:9px 10px 8px;
+  border:1px solid color-mix(in srgb,var(--accent) 48%,var(--line));
+  border-right:3px solid var(--accent);
+  background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 17%,var(--surface)),color-mix(in srgb,var(--accent2) 8%,var(--surface)));
+  color:var(--accent);
+  font-family:'Space Grotesk',Inter,sans-serif;
+  font-size:10px;
+  font-weight:900;
+  line-height:1.45;
+  letter-spacing:.075em;
+  text-align:right;
+  text-transform:uppercase;
+  text-shadow:0 0 18px color-mix(in srgb,var(--accent) 16%,transparent);
+  -webkit-font-smoothing:antialiased;
+}
+.site.light .portrait-frame-bottom .portrait-disciplines{
+  background:linear-gradient(135deg,#e2f3e6,#f3faf2);
+  color:#17653a;
+  border-color:rgba(35,123,73,.35);
+  border-right-color:#237b49;
+  text-shadow:none;
+}
+@media(max-width:680px){
+  .portrait-frame-bottom .portrait-disciplines{font-size:9px;padding:8px 8px 7px;letter-spacing:.045em}
+}

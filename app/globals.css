@@ -551,3 +551,21 @@ html{scroll-behavior:smooth;}
 .site.light .closing-signature-name{color:#172019}
 @media(max-width:680px){.closing-signature{padding-top:65px}.closing-signature-top,.closing-signature-bottom{width:calc(100% - 36px);font-size:7px;letter-spacing:.1em}.closing-signature-name{font-size:clamp(47px,13vw,88px);letter-spacing:-.1em;margin:26px auto 23px}.closing-signature-top span:last-child{text-align:right}.closing-signature-bottom{padding-top:17px}}
 @media(prefers-reduced-motion:reduce){.closing-signature-name{transition:none}}
+
+
+/* Keep the closing name understated, like a quiet editorial watermark. */
+.closing-signature-name{
+  font-size:clamp(42px,9vw,138px);
+  color:color-mix(in srgb,var(--text) 38%,transparent);
+  opacity:.58;
+  letter-spacing:-.095em;
+}
+.closing-signature-name span{color:color-mix(in srgb,var(--accent) 48%,transparent)}
+.closing-signature-name:hover{
+  color:color-mix(in srgb,var(--text) 55%,transparent);
+  transform:none;
+}
+.closing-signature-name:hover span{color:color-mix(in srgb,var(--accent) 58%,transparent)}
+@media(max-width:680px){
+  .closing-signature-name{font-size:clamp(38px,10.5vw,72px);opacity:.55}
+}

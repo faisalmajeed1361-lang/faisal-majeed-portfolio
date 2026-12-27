@@ -1179,3 +1179,173 @@ html{scroll-behavior:smooth;}
 @media(max-width:680px){
   .site.dark #about .stat span{font-size:12px}
 }
+
+
+/* === FINAL POLISH: clearer hierarchy, calmer motion, and refined responsive details === */
+.site .section{
+  padding-top:clamp(88px,10vw,132px);
+  padding-bottom:clamp(88px,10vw,132px);
+}
+.site .section-heading{
+  gap:28px;
+  margin-bottom:42px;
+}
+.site .section-heading h2{
+  line-height:1.04;
+  text-wrap:balance;
+}
+.site .section-heading p{
+  max-width:510px;
+  line-height:1.75;
+}
+.site .section-kicker{
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:.16em;
+  margin-bottom:22px;
+}
+.site .hero-title{
+  line-height:.98;
+  letter-spacing:-.075em;
+}
+.site .hero-sub{
+  max-width:570px;
+  line-height:1.8;
+}
+.site .hero-actions .button,
+.site .nav-cta{
+  min-height:46px;
+  transition:transform .22s ease,box-shadow .22s ease,background .22s ease;
+}
+.site .hero-actions .button:hover,
+.site .nav-cta:hover{
+  transform:translateY(-2px);
+}
+.site .skill-card,
+.site .education-item,
+.site .stat,
+.site .internship-feature,
+.site .contact-panel{
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
+}
+.site .skill-card:hover,
+.site .education-item:hover,
+.site .stat:hover{
+  transform:translateY(-4px);
+}
+.site .skill-card h3,
+.site .education-item h3{
+  letter-spacing:-.025em;
+}
+.site .skill-tags{
+  row-gap:9px;
+}
+.site .skill-tag{
+  line-height:1.45;
+  padding:7px 10px;
+}
+.site .project-slider{
+  max-width:850px;
+  margin-inline:auto;
+}
+.site .project-card-active{
+  min-height:390px;
+  padding:clamp(26px,4vw,42px);
+}
+.site .project-card-active h3{
+  font-size:clamp(30px,4.4vw,48px);
+  letter-spacing:-.055em;
+  line-height:1.05;
+}
+.site .project-card-active p{
+  max-width:620px;
+  line-height:1.8;
+}
+.site .project-note{
+  display:inline-block;
+  margin-top:20px;
+  font-size:11px;
+  line-height:1.5;
+  opacity:.72;
+}
+.site .filter-row{
+  gap:9px;
+}
+.site .filter{
+  padding:9px 14px;
+  font-size:11px;
+  font-weight:650;
+}
+.site .contact-form input,
+.site .contact-form textarea{
+  transition:border-color .2s ease,box-shadow .2s ease;
+}
+.site .contact-form input:focus,
+.site .contact-form textarea:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 14%,transparent);
+}
+.site a:focus-visible,
+.site button:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:4px;
+}
+.site .footer{
+  border-top:1px solid var(--line);
+}
+@media(max-width:900px){
+  .site .section{
+    padding-top:82px;
+    padding-bottom:82px;
+  }
+  .site .section-heading{
+    margin-bottom:32px;
+  }
+}
+@media(max-width:680px){
+  .site .section{
+    padding-top:70px;
+    padding-bottom:70px;
+  }
+  .site .section-heading{
+    gap:14px;
+    margin-bottom:28px;
+  }
+  .site .section-kicker{
+    margin-bottom:16px;
+    font-size:9px;
+  }
+  .site .hero-title{
+    letter-spacing:-.065em;
+  }
+  .site .hero-sub{
+    line-height:1.7;
+  }
+  .site .project-card-active{
+    min-height:360px;
+    padding:24px 20px;
+  }
+  .site .project-card-active h3{
+    font-size:32px;
+  }
+  .site .filter-row{
+    flex-wrap:nowrap;
+    overflow-x:auto;
+    padding:3px 2px 10px;
+    scrollbar-width:thin;
+  }
+  .site .filter{
+    flex:0 0 auto;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .site *,
+  .site *::before,
+  .site *::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}

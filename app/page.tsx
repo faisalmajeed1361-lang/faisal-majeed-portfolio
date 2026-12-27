@@ -277,6 +277,7 @@ export default function Home() {
           </form>
         </div>
       </section>
+      <section className="closing-signature" aria-label="Portfolio signature"><div className="closing-signature-top"><span>THANKS FOR SCROLLING</span><span>DATA SCIENCE · AI · SOFTWARE</span></div><a className="closing-signature-name" href="#home" aria-label="Faisal Majeed — back to top">FAISAL MAJEED<span>.</span></a><div className="closing-signature-bottom"><span>BUILDING IDEAS INTO REALITY</span><a href="#home">BACK TO TOP ↑</a></div></section>
       <footer className="footer container"><a className="brand" href="#home"><span className="brand-mark">FM</span><span>FAISAL<span className="accent">.</span></span></a><span className="footer-credit"><strong>Designed &amp; built with purpose</strong><span className="footer-credit-separator">·</span><span>© {new Date().getFullYear()} Faisal Majeed</span></span><a href="#home">Back to top ↑</a></footer>
     </main>
   );

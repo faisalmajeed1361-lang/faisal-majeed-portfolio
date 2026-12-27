@@ -27,7 +27,7 @@ const skills = [
 ];
 
 export default function Home() {
-  const [dark, setDark] = useState(true);
+  const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
   // Show the compact FM home shortcut after the visitor starts scrolling.
   const [showScrollLogo, setShowScrollLogo] = useState(false);

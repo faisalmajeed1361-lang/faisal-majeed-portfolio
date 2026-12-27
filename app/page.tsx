@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Moon, Sun, Download,
-  Code2, BrainCircuit, Smartphone, Database, Sparkles, ExternalLink, ChevronLeft, ChevronRight
+  Code2, BrainCircuit, Smartphone, Database, Sparkles, ExternalLink, ChevronLeft, ChevronRight, MessageCircle
 } from 'lucide-react';
 
 // Portfolio data is kept in one place so project details and links are easy to update.
@@ -144,7 +144,7 @@ export default function Home() {
           <div className="portrait-frame">
             <div className="portrait-frame-top"><span>PORTFOLIO / 2026</span><span>01 — 04</span></div>
             <img className="avatar profile-photo" src="/profile.jpg" alt="Faisal Majeed profile photo" />
-            <div className="portrait-frame-bottom"><strong>FAISAL<br/>MAJEED<span>.</span></strong><span>DATA SCIENCE<br/>AI & SOFTWARE</span></div>
+            <div className="portrait-frame-bottom"><strong>FAISAL<br/>MAJEED<span>.</span></strong><strong className="portrait-disciplines">DATA SCIENCE<br/>AI &amp; SOFTWARE</strong></div>
           </div>
           <div className="portrait-stamp"><span>IDEAS</span><strong>→</strong><span>INTO<br/>REALITY</span></div>
           <div className="portrait-side-note">BUILDING WHAT&apos;S NEXT · PAKISTAN</div>
@@ -225,6 +225,7 @@ export default function Home() {
             <p>Interested in a project, collaboration or opportunity? Reach out and let&apos;s talk.</p>
             <div className="contact-links">
               <a href="tel:03273298470"><Smartphone/> 03273298470 <ArrowUpRight size={16}/></a>
+              <a className="whatsapp-contact" href="https://wa.me/923273298470" target="_blank" rel="noreferrer"><MessageCircle/> WhatsApp <ExternalLink size={15}/></a>
               <a href="mailto:faisalmajeed1361@gmail.com"><Mail/> faisalmajeed1361@gmail.com <ArrowUpRight size={16}/></a>
               <a href="https://github.com/faisalmajeed1361-lang" target="_blank" rel="noreferrer"><Github/> GitHub <ExternalLink size={15}/></a>
               <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer"><Linkedin/> LinkedIn <ExternalLink size={15}/></a>

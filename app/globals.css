@@ -571,65 +571,62 @@ html{scroll-behavior:smooth;}
 }
 
 
-/* === SOFT BURGUNDY + ROSE: lighter, restrained professional palette === */
-/* Light mode is the default; dark mode remains available from the theme toggle. */
+/* === REFINED OXBLOOD + GRAPHITE: neutral, professional palette === */
+/* Keep the default light appearance crisp and understated; the theme toggle still enables dark mode. */
 .site{
-  --bg:#f7f3f2;
-  --surface:#fffdfc;
-  --surface2:#f0e7e9;
-  --text:#30242a;
-  --muted:#796b71;
-  --line:rgba(83,48,62,.14);
-  --accent:#9b4964;
-  --accent2:#c77b91;
+  --bg:#F4F2F0;
+  --surface:#FFFFFF;
+  --surface2:#EAE6E3;
+  --text:#282528;
+  --muted:#716A6D;
+  --line:rgba(48,39,44,.14);
+  --accent:#713B4B;
+  --accent2:#9A6876;
   background:var(--bg);
   color:var(--text);
 }
 .site.light{
-  --bg:#f7f3f2;
-  --surface:#fffdfc;
-  --surface2:#f0e7e9;
-  --text:#30242a;
-  --muted:#796b71;
-  --line:rgba(83,48,62,.14);
-  --accent:#9b4964;
-  --accent2:#c77b91;
+  --bg:#F4F2F0;
+  --surface:#FFFFFF;
+  --surface2:#EAE6E3;
+  --text:#282528;
+  --muted:#716A6D;
+  --line:rgba(48,39,44,.14);
+  --accent:#713B4B;
+  --accent2:#9A6876;
 }
 .site.dark{
-  --bg:#211920;
-  --surface:#2b2028;
-  --surface2:#382832;
-  --text:#f8f0f2;
-  --muted:#c0aeb5;
-  --line:rgba(248,224,232,.13);
-  --accent:#e08aa5;
-  --accent2:#bd6683;
+  --bg:#171518;
+  --surface:#211E22;
+  --surface2:#2C272D;
+  --text:#F2EEF0;
+  --muted:#B5AEB2;
+  --line:rgba(242,232,237,.13);
+  --accent:#B47B8B;
+  --accent2:#8D596B;
 }
 .site>.ambient-background{background:var(--bg)}
-.site>.ambient-background::after{opacity:.035;filter:grayscale(1)}
-.ambient-grid{opacity:.035}
-.nav-wrap{background:color-mix(in srgb,var(--bg) 94%,transparent);border-bottom-color:var(--line)}
+.site>.ambient-background::after{opacity:.025;filter:grayscale(1)}
+.ambient-grid{opacity:.03}
+.nav-wrap{background:color-mix(in srgb,var(--bg) 95%,transparent);border-bottom-color:var(--line)}
 .brand-mark{background:var(--accent);border-color:var(--accent);color:#fff}
 .nav-cta,.button.primary,.certificate-primary-link{background:var(--accent);color:#fff}
-.button.primary:hover{box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 16%,transparent)}
-.portrait-backdrop{background:color-mix(in srgb,var(--accent) 13%,var(--surface2))}
-.portrait-backdrop span{color:var(--accent);opacity:.10}
-.portrait-stamp{background:var(--surface);border-color:var(--line);color:var(--accent);box-shadow:0 8px 22px #30242a12}
+.button.primary:hover{box-shadow:0 10px 24px color-mix(in srgb,var(--accent) 15%,transparent)}
+.portrait-backdrop{background:color-mix(in srgb,var(--accent) 12%,var(--surface2))}
+.portrait-backdrop span{color:var(--accent);opacity:.09}
+.portrait-stamp{background:var(--surface);border-color:var(--line);color:var(--accent);box-shadow:0 8px 22px #28252812}
 .section-muted{background:var(--surface)}
 .skill-card,.education-item,.project-card-active,.contact-panel{background:var(--surface)}
 .skill-icon{background:var(--surface2)}
 .skill-tag:hover,.certificate-document:hover{background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .site.light .portrait-frame-bottom .portrait-disciplines{
-  background:#f4e8ec;
-  color:#87445d;
-  border-color:#e4cbd4;
-  border-right-color:#9b4964;
+  background:#EEE7E9;
+  color:#713B4B;
+  border-color:#D9C9CE;
+  border-right-color:#713B4B;
 }
-.site.light .internship-feature{background:linear-gradient(120deg,#f1e7ea,#fffdfc)}
-.site.light .internship-feature-watermark{color:rgba(155,73,100,.055)}
-.site.light .closing-signature-name{color:rgba(48,36,42,.35)}
-.site.light .closing-signature-name span{color:rgba(155,73,100,.55)}
-.site.light .closing-signature-name:hover{color:rgba(48,36,42,.48)}
-@media(prefers-reduced-motion:reduce){
-  .site *{scroll-behavior:auto}
-}
+.site.light .internship-feature{background:linear-gradient(120deg,#EEE8E7,#FFFFFF)}
+.site.light .internship-feature-watermark{color:rgba(113,59,75,.05)}
+.site.light .closing-signature-name{color:rgba(40,37,40,.34)}
+.site.light .closing-signature-name span{color:rgba(113,59,75,.58)}
+.site.light .closing-signature-name:hover{color:rgba(40,37,40,.46)}

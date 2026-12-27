@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Moon, Sun, Download,
-  Code2, BrainCircuit, Smartphone, Database, Sparkles, ExternalLink, ChevronLeft, ChevronRight, MessageCircle
+  Code2, BrainCircuit, Smartphone, Database, Sparkles, ExternalLink, ChevronLeft, ChevronRight, MessageCircle, Award, FileText, ShieldCheck
 } from 'lucide-react';
 
 // Portfolio data is kept in one place so project details and links are easy to update.
@@ -118,7 +118,7 @@ export default function Home() {
           <a className="brand" href="#home"><span className="brand-mark">FM</span><span>FAISAL<span className="accent">.</span></span></a>
           {showScrollLogo && <a className="scroll-fm-mark" href="#home" aria-label="Back to top" title="Back to top">FM</a>}
           <div className={`nav-links ${menu ? 'show' : ''}`}>
-            {['About', 'Skills', 'Projects', 'Experience'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenu(false)}>{item}</a>)}
+            {['About', 'Skills', 'Projects', 'Experience', 'Certificates'].map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenu(false)}>{item}</a>)}
             <a href="#contact" onClick={() => setMenu(false)}>Contact</a>
             <span className="resume-nav-group"><a className="resume-nav-link" href="/resume.pdf" target="_blank" rel="noreferrer" onClick={() => setMenu(false)}>Resume</a><a className="resume-download-icon" href="/resume.pdf" download="Faisal-Majeed-CV.pdf" aria-label="Download resume"><Download size={14}/></a></span>
           </div>
@@ -215,8 +215,39 @@ export default function Home() {
 
       <section id="experience" className="section section-muted"><div className="container"><div className="section-kicker">04 / EXPERIENCE</div><div className="section-heading"><h2>Experience<span className="gradient-text">.</span></h2><p>Hands-on experience gained by designing and building practical projects across AI, web, backend and mobile development.</p></div><div className="skill-grid experience-grid"><article className="skill-card"><div className="skill-icon"><BrainCircuit size={22}/></div><span className="project-type">AI & DATA SCIENCE</span><h3>AI and Machine Learning</h3><p>Explored machine learning through the <strong className="experience-project-name">ECG Analyzer</strong> research prototype and <strong className="experience-project-name">AI Projects</strong>, with an emphasis on data, model experimentation and practical use cases.</p></article><article className="skill-card"><div className="skill-icon"><Code2 size={22}/></div><span className="project-type">WEB & BACKEND</span><h3>Full-Stack Development</h3><p>Built backend and application workflows for <strong className="experience-project-name">DoctorLive</strong> and <strong className="experience-project-name">RouteWise AI</strong>, working with Python, Django, APIs, databases and connected frontend experiences.</p></article><article className="skill-card"><div className="skill-icon"><Smartphone size={22}/></div><span className="project-type">MOBILE & PRODUCTS</span><h3>Application Development</h3><p>Developed practical Flutter applications including <strong className="experience-project-name">LifeXP</strong> and <strong className="experience-project-name">A.D Bhai POS</strong>, focusing on user interfaces, local data, reminders, billing and day-to-day workflows.</p></article></div></div></section>
 
+      <section id="certificates" className="section section-muted certificates-section">
+        <div className="container">
+          <div className="section-kicker">05 / CERTIFICATES</div>
+          <div className="section-heading">
+            <div><h2>Proof of <span className="gradient-text">learning.</span></h2><p>Verified internship credentials and supporting documents.</p></div>
+          </div>
+          <article className="internship-feature">
+            <div className="internship-feature-top"><span className="certificate-icon"><Award size={25}/></span><span className="certificate-verified"><ShieldCheck size={14}/> COMPLETED INTERNSHIP</span></div>
+            <div className="internship-feature-body">
+              <div className="internship-overline">AI DEVELOPER INTERNSHIP</div>
+              <h3>TechNexus Virtual University</h3>
+              <p className="internship-summary">Successfully completed a two-month AI Developer Internship, gaining practical exposure to Python, Artificial Intelligence, AI applications, backend development, automation and collaborative project work.</p>
+              <div className="internship-facts">
+                <div><span>INTERNSHIP PERIOD</span><strong>May 01 – Jun 30, 2026</strong></div>
+                <div><span>CERTIFICATE DATE</span><strong>July 15, 2026</strong></div>
+                <div><span>CERTIFICATE REF</span><strong>0226-079</strong></div>
+                <div><span>SUPERVISOR</span><strong>Mr. Maqssod-ul-Hassan</strong></div>
+              </div>
+              <a className="certificate-primary-link" href="/certificates/Faisal-Majeed-Internship-Certificate.pdf" target="_blank" rel="noreferrer">View internship certificate <ArrowUpRight size={17}/></a>
+            </div>
+            <div className="internship-feature-watermark" aria-hidden="true">AI</div>
+          </article>
+          <div className="certificate-documents-heading"><div><span className="internship-overline">DOCUMENTATION</span><h3>Internship records</h3></div><span>03 FILES</span></div>
+          <div className="certificate-document-list">
+            <a className="certificate-document" href="/certificates/Faisal-Majeed-Internship-Report.pdf" target="_blank" rel="noreferrer"><span className="certificate-document-icon"><FileText size={19}/></span><span className="certificate-document-copy"><strong>Internship Report</strong><small>Four-page report covering objectives, tools, activities, eight-week progress and learning outcomes.</small></span><span className="certificate-view">VIEW <ArrowUpRight size={15}/></span></a>
+            <a className="certificate-document" href="/certificates/Faisal-Majeed-Supervisor-Evaluation.pdf" target="_blank" rel="noreferrer"><span className="certificate-document-icon"><ShieldCheck size={19}/></span><span className="certificate-document-copy"><strong>Supervisor Evaluation</strong><small>Completed evaluation with Excellent overall rating and supervisor comments.</small></span><span className="certificate-view">VIEW <ArrowUpRight size={15}/></span></a>
+            <a className="certificate-document" href="/certificates/Faisal-Majeed-Internee-Feedback.pdf" target="_blank" rel="noreferrer"><span className="certificate-document-icon"><FileText size={19}/></span><span className="certificate-document-copy"><strong>Internee Feedback Form</strong><small>Completed feedback form documenting the internship learning experience.</small></span><span className="certificate-view">VIEW <ArrowUpRight size={15}/></span></a>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" className="section container contact-section">
-        <div className="section-kicker">05 / CONTACT</div>
+        <div className="section-kicker">06 / CONTACT</div>
         <div className="contact-panel">
           <div>
             <div className="eyebrow"><span className="status-dot"/> OPEN TO COLLABORATION</div>

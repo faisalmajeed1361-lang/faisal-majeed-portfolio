@@ -909,3 +909,86 @@ html{scroll-behavior:smooth;}
   .site #skills::before,.site #experience::before,.site #contact::before{width:2px}
 }
 
+/* === SIGNATURE THEME: INK / BONE / ACID LIME === */
+/* A confident, high-contrast identity: ink-dark panels, warm bone panels and one acid-lime accent. */
+.site #home,.site #skills,.site #experience,.site #contact{
+  --bg:#101310;--surface:#191E19;--surface2:#242B24;
+  --text:#F4F2E9;--muted:#B4B9AE;--line:rgba(244,242,233,.14);
+  --accent:#D5FF45;--accent2:#A8D52C;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 78% 18%,rgba(213,255,69,.105),transparent 32%),
+    linear-gradient(135deg,#101310 0%,#151A15 58%,#101310 100%);
+}
+.site #about,.site #education,.site #projects,.site #certificates{
+  --bg:#F1EFE7;--surface:#FBFAF5;--surface2:#E7E5DA;
+  --text:#20251F;--muted:#687064;--line:rgba(32,37,31,.14);
+  --accent:#587A19;--accent2:#8DAF35;
+  color:var(--text);background:var(--bg);
+}
+.site #home{min-height:min(850px,calc(100vh - 78px))}
+.site #home .hero-name,.site #skills .gradient-text,.site #experience .gradient-text,.site #contact .gradient-text{
+  background:linear-gradient(100deg,#D5FF45 0%,#A9D83B 65%,#F0F2D8 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+}
+.site #about .gradient-text,.site #education .gradient-text,.site #projects .gradient-text,.site #certificates .gradient-text{
+  background:linear-gradient(100deg,#587A19,#8DAF35);
+  -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+}
+.site .nav-wrap{
+  background:rgba(16,19,16,.88);border-bottom:1px solid rgba(244,242,233,.13);
+  backdrop-filter:blur(18px);
+}
+.site .nav-links a{color:#D6D9D0}
+.site .nav-links a:hover{color:#D5FF45}
+.site .brand{color:#F4F2E9}
+.site .brand-mark{background:#D5FF45;color:#11160D;border-color:#D5FF45;border-radius:4px;box-shadow:none}
+.site .nav-cta,.site .button.primary,.site .certificate-primary-link{
+  background:#D5FF45;color:#11160D;border:1px solid #D5FF45;border-radius:4px;
+  box-shadow:0 8px 24px rgba(213,255,69,.12);font-weight:800;
+}
+.site .button.secondary,.site .icon-btn{border-radius:4px;border-color:rgba(244,242,233,.24);color:#F4F2E9}
+.site .hero-copy>.eyebrow{border:1px solid rgba(213,255,69,.32);background:rgba(213,255,69,.055);color:#E4E8D9;border-radius:3px}
+.site .status-dot{background:#D5FF45;box-shadow:0 0 12px rgba(213,255,69,.7)}
+.site .hero h1,.site .section-heading h2{letter-spacing:-.075em}
+.site .hero-sub,.site #skills .section-heading p,.site #experience .section-heading p,.site #contact .section-heading p{color:#B4B9AE}
+.site .portrait-backdrop{background:linear-gradient(145deg,#283323,#192019);border-radius:3px}
+.site .portrait-backdrop span{color:#D5FF45;opacity:.11}
+.site .portrait-frame{border:1px solid rgba(244,242,233,.22);border-radius:3px;box-shadow:16px 16px 0 rgba(213,255,69,.13),0 30px 75px rgba(0,0,0,.34)}
+.site .portrait-frame-bottom .portrait-disciplines{background:rgba(213,255,69,.10);color:#D5FF45;border-color:rgba(213,255,69,.34);border-right-color:#D5FF45}
+.site .portrait-stamp{border-radius:3px;background:#D5FF45;color:#11160D;border-color:#D5FF45;box-shadow:0 14px 30px rgba(0,0,0,.22)}
+.site #skills .skill-card,.site #experience .skill-card,.site #contact .contact-panel{
+  background:#191E19;color:#F4F2E9;border:1px solid rgba(244,242,233,.14);
+  border-radius:5px;box-shadow:0 18px 45px rgba(0,0,0,.2);
+}
+.site #skills .skill-card:hover,.site #experience .skill-card:hover{border-color:rgba(213,255,69,.55);box-shadow:0 20px 48px rgba(213,255,69,.08)}
+.site #skills .skill-icon,.site #experience .skill-icon{background:rgba(213,255,69,.10);color:#D5FF45;border-radius:4px}
+.site #skills .skill-tag,.site #experience .skill-tag{background:#242B24;color:#D7DCCF;border:1px solid rgba(244,242,233,.11);border-radius:3px}
+.site #skills .section-kicker,.site #experience .section-kicker,.site #contact .section-kicker{color:#D5FF45!important}
+.site #about .stat,.site #education .education-item,.site #projects .project-card-active,.site #certificates .internship-feature{
+  background:#FBFAF5;color:#20251F;border:1px solid rgba(32,37,31,.14);border-radius:5px;box-shadow:0 12px 34px rgba(32,37,31,.055)
+}
+.site #about .stat strong{color:#587A19}
+.site #education .education-years,.site #education .education-level,.site #projects .project-type,.site #certificates .internship-overline{color:#587A19}
+.site #projects .project-card-back{background:#E2E3D8;border-color:rgba(32,37,31,.12)}
+.site #projects .filter{border-radius:3px;border-color:rgba(32,37,31,.2);color:#343B31}
+.site #projects .filter.active{background:#20251F;border-color:#20251F;color:#D5FF45}
+.site #projects .project-arrow{border-radius:3px;background:#20251F;color:#D5FF45}
+.site #certificates .internship-feature{background:linear-gradient(120deg,#E7EBD9,#FBFAF5 72%)}
+.site #certificates .certificate-icon,.site #certificates .certificate-document-icon{background:#E7EBD9;color:#587A19;border-color:#D3D9C5;border-radius:3px}
+.site #certificates .certificate-verified,.site #certificates .certificate-view{color:#587A19}
+.site #contact .contact-form input,.site #contact .contact-form textarea{background:#242B24;color:#F4F2E9;border:1px solid rgba(244,242,233,.18);border-radius:4px}
+.site #contact .contact-links a{background:#242B24;color:#F4F2E9;border:1px solid rgba(244,242,233,.16);border-radius:4px}
+.site #contact .slide-send{background:#D5FF45;color:#11160D;border-radius:4px}
+.site .closing-signature{background:#101310;color:#F4F2E9;--bg:#101310;--text:#F4F2E9;--muted:#B4B9AE;--line:rgba(244,242,233,.14);--accent:#D5FF45}
+.site .closing-signature-name{color:rgba(244,242,233,.42)}
+.site .closing-signature-name span{color:#D5FF45}
+.site .footer{background:#F1EFE7;color:#20251F}
+.site .footer-credit{color:#687064}
+.site .ambient-background{opacity:.18}
+@media(max-width:680px){
+  .site .nav-links{background:#191E19}
+  .site #home{padding-top:68px}
+  .site .portrait-frame{box-shadow:9px 10px 0 rgba(213,255,69,.13),0 22px 48px rgba(0,0,0,.28)}
+}
+

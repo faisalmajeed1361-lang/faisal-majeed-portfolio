@@ -809,3 +809,103 @@ html{scroll-behavior:smooth;}
 @media(prefers-reduced-motion:reduce){
   .skill-card,.education-item,.social-row a{transition:none}
 }
+
+/* === MIXED DARK + LIGHT EDITORIAL LAYOUT === */
+/* Alternate full-bleed dark and light sections for a deliberate visual rhythm. */
+/* Dark sections use warm charcoal, ivory text and restrained burgundy/rose accents. */
+.site #home,
+.site #skills,
+.site #experience,
+.site #contact{
+  --bg:#171316;
+  --surface:#211A1F;
+  --surface2:#2B2228;
+  --text:#F7F1F2;
+  --muted:#C0B2B8;
+  --line:rgba(247,241,242,.14);
+  --accent:#D77B91;
+  --accent2:#E9A6B5;
+  color:var(--text);
+  background:
+    radial-gradient(ellipse at 85% 12%,rgba(215,123,145,.10),transparent 34%),
+    var(--bg);
+}
+.site #home{min-height:min(850px,calc(100vh - 78px))}
+.site #skills,
+.site #experience,
+.site #contact{position:relative}
+.site #skills::before,
+.site #experience::before,
+.site #contact::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:3px;
+  background:linear-gradient(180deg,transparent,var(--accent),transparent);
+  opacity:.55;
+  pointer-events:none;
+}
+.site #skills .skill-card,
+.site #experience .skill-card,
+.site #contact .contact-panel{
+  background:var(--surface);
+  border-color:var(--line);
+  color:var(--text);
+  box-shadow:0 18px 48px rgba(0,0,0,.18);
+}
+.site #skills .skill-tag,
+.site #experience .skill-tag{background:var(--surface2);color:var(--muted);border-color:var(--line)}
+.site #skills .skill-icon,
+.site #experience .skill-icon{background:rgba(215,123,145,.12);color:var(--accent)}
+.site #skills .section-heading p,
+.site #experience .section-heading p,
+.site #contact .section-heading p{color:var(--muted)}
+.site #contact .contact-form input,
+.site #contact .contact-form textarea{background:var(--surface2);color:var(--text);border-color:var(--line)}
+.site #contact .contact-links a{background:var(--surface2);border-color:var(--line);color:var(--text)}
+
+/* Light sections provide breathing room between the darker chapters. */
+.site #about,
+.site #education,
+.site #projects,
+.site #certificates{
+  --bg:#F6F2EF;
+  --surface:#FFFCFA;
+  --surface2:#EEE6E3;
+  --text:#282126;
+  --muted:#756A70;
+  --line:rgba(40,33,38,.13);
+  --accent:#8F4058;
+  --accent2:#C77B8E;
+  color:var(--text);
+  background:var(--bg);
+}
+.site #about .section-heading p,
+.site #education .education-subtitle,
+.site #projects .section-heading p,
+.site #certificates .section-heading p{color:var(--muted)}
+.site #about .stat,
+.site #education .education-item,
+.site #projects .project-card-active,
+.site #certificates .internship-feature{
+  background:var(--surface);
+  color:var(--text);
+  border-color:var(--line);
+}
+.site #about .stat span,
+.site #education .education-location,
+.site #projects .project-card-active p,
+.site #certificates .internship-summary{color:var(--muted)}
+.site #projects .project-card-back{background:#E8DEDA;border-color:var(--line)}
+.site #certificates .internship-feature{background:linear-gradient(125deg,#F0E5E5,#FFFCFA 72%)}
+.site #certificates .internship-feature-watermark{color:rgba(143,64,88,.07)}
+.site .closing-signature{--bg:#171316;--surface:#211A1F;--text:#F7F1F2;--muted:#C0B2B8;--line:rgba(247,241,242,.14);--accent:#D77B91;background:var(--bg);color:var(--text)}
+.site .closing-signature-name{color:rgba(247,241,242,.38)}
+.site .closing-signature-name span{color:rgba(215,123,145,.72)}
+.site .footer{background:#F6F2EF;color:#282126}
+.site .footer-credit{color:#756A70}
+@media(max-width:680px){
+  .site #home{padding-top:70px}
+  .site #skills::before,.site #experience::before,.site #contact::before{width:2px}
+}
+
